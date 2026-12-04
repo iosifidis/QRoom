@@ -156,7 +156,7 @@
 
     <!-- Shared Top Header -->
     <header class="sticky top-0 z-20 bg-light-surface/95 dark:bg-dark-surface/95 backdrop-blur-sm border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
-      <div class="flex items-center gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm shrink-0">
         <svg class="w-7 h-7 shrink-0 text-academic-blue" viewBox="0 0 32 32" fill="none" aria-hidden="true">
           <rect x="3" y="3" width="26" height="26" rx="7" stroke="currentColor" stroke-width="2.5"></rect>
           <rect x="8.5" y="8.5" width="6" height="6" rx="1.5" fill="currentColor"></rect>
@@ -167,13 +167,14 @@
         <span class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface tracking-tight">QRoom</span>
       </div>
 
-      <div class="flex items-center gap-gutter-sm min-w-0">
-        <span role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm whitespace-nowrap truncate">
+      <div class="flex items-center gap-gutter-xs min-w-0">
+        <span role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm min-w-0">
           <span class="material-symbols-outlined text-[14px] shrink-0" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">verified_user</span>
-          <span data-i18n="privacyBadge">100% On-Device • Private</span>
+          <span data-i18n="privacyBadge" class="truncate">100% On-Device</span>
         </span>
 
-        <button id="lang-toggle" type="button" aria-label="Switch language" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-mono text-mono-sm transition-colors duration-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high shrink-0">
+        <button id="lang-toggle" type="button" aria-label="Switch language (EN / ΕΛ)" title="English / Ελληνικά" class="inline-flex items-center justify-center gap-1 px-2.5 h-9 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-mono text-mono-sm transition-colors duration-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high shrink-0">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">language</span>
           <span id="lang-label">EN</span>
         </button>
 

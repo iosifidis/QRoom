@@ -15,7 +15,7 @@ const DISPLAY_DAYS = 7;
 
 const I18N = {
   en: {
-    privacyBadge: '100% On-Device • Private',
+    privacyBadge: '100% On-Device',
     installPrompt: 'Install QRoom for offline use',
     installBtn: 'Install',
     scanTitle: 'Instant Seat Check-In',
@@ -91,7 +91,7 @@ const I18N = {
     emailLine: (ts, room, r, s) => `- ${ts} | Room: ${room}, Row: ${r}, Seat: ${s}`,
   },
   el: {
-    privacyBadge: '100% Τοπικά • Ιδιωτικό',
+    privacyBadge: '100% Τοπικά',
     installPrompt: 'Εγκατάσταση QRoom για χρήση offline',
     installBtn: 'Εγκατάσταση',
     scanTitle: 'Άμεση Καταγραφή Θέσης',

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'qroom-v1';
+const CACHE_NAME = 'qroom-v2';
 const FILES_TO_CACHE = [
   './',
   './index.html',
