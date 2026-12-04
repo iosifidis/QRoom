@@ -1,0 +1,272 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QRoom — COVID Report</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'academic-blue': '#2563EB',
+        'privacy-emerald': '#10B981',
+        'on-privacy-emerald': '#002113',
+        'alert-amber': '#F59E0B',
+        'on-alert-amber': '#2A1700',
+        'light-primary': '#2563EB',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EEF0FF',
+        'light-on-primary-container': '#002A78',
+        'light-secondary': '#006C49',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#BEFFDB',
+        'light-on-secondary-container': '#003824',
+        'light-warning-container': '#FFEEDE',
+        'light-on-warning-container': '#472A00',
+        'light-surface': '#F8FAFC',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#E2E8F0',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#94A3B8',
+        'light-outline-variant': '#E2E8F0',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'dark-primary': '#2563EB',
+        'dark-on-primary': '#FFFFFF',
+        'dark-primary-container': '#1E3A8A',
+        'dark-on-primary-container': '#DBE1FF',
+        'dark-secondary': '#10B981',
+        'dark-on-secondary': '#002113',
+        'dark-secondary-container': '#003824',
+        'dark-on-secondary-container': '#BEFFDB',
+        'dark-warning-container': '#472A00',
+        'dark-on-warning-container': '#FFEEDE',
+        'dark-surface': '#0F172A',
+        'dark-surface-container-low': '#0B1120',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#334155',
+        'dark-on-surface': '#F8FAFC',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#334155',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-state-change">
+  <div class="min-h-[884px] max-w-[390px] mx-auto flex flex-col bg-light-surface dark:bg-dark-surface relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header (Shell Parity) -->
+    <header class="sticky top-0 z-20 bg-light-surface/95 dark:bg-dark-surface/95 border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <svg class="w-7 h-7 shrink-0 text-academic-blue" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="3" y="3" width="26" height="26" rx="7" stroke="currentColor" stroke-width="2.5"></rect>
+          <rect x="8.5" y="8.5" width="6" height="6" rx="1.5" fill="currentColor"></rect>
+          <rect x="17.5" y="8.5" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="2"></rect>
+          <rect x="8.5" y="17.5" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="2"></rect>
+          <path d="M18 18L26.5 26.5" stroke="currentColor" stroke-width="2.75" stroke-linecap="round"></path>
+        </svg>
+        <span class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface tracking-tight" data-design-text-token="headline-sm">QRoom</span>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <!-- COMPONENT: badge-privacy -->
+        <span data-component-id="badge-privacy" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm whitespace-nowrap">
+          <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified_user</span>
+          <span data-design-text-token="label-sm">100% On-Device • Private</span>
+        </span>
+
+        <!-- COMPONENT: button-icon -->
+        <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high shrink-0">
+          <span id="theme-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-gutter-lg py-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Instructional Card -->
+      <!-- COMPONENT: card-alert -->
+      <article data-component-id="card-alert" data-component-type="card" data-component-variant="filled" class="rounded-lg bg-light-warning-container dark:bg-dark-warning-container border border-alert-amber/40 p-gutter-lg flex items-start gap-gutter-md">
+        <span class="material-symbols-outlined text-[24px] text-light-on-warning-container dark:text-dark-on-warning-container shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">health_and_safety</span>
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-sm text-light-on-warning-container dark:text-dark-on-warning-container" data-design-text-token="headline-sm">
+            Report Positive Case
+          </h1>
+          <p class="font-body text-body-sm text-light-on-warning-container dark:text-dark-on-warning-container text-pretty" data-design-text-token="body-sm">
+            Tested positive for COVID-19? Export your anonymized 7-day seating log to notify the university coordinator.
+          </p>
+        </div>
+      </article>
+
+      <!-- Date Picker Section -->
+      <section class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+        <label for="onset-date" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">
+          Select positive test or symptom onset date
+        </label>
+        <input id="onset-date" type="date" value="2026-10-14" class="w-full px-gutter-md py-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary tabular-nums">
+        <div class="flex items-center justify-between pt-gutter-xs">
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+            Filtering preceding 7 days
+          </span>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">
+            Oct 07 – Oct 14 (5 seats)
+          </span>
+        </div>
+      </section>
+
+      <!-- Anonymized Log Preview -->
+      <section class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">
+            Anonymized Log Preview
+          </h2>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-[13px]" aria-hidden="true">shield</span>
+            Zero PII
+          </span>
+        </div>
+
+        <pre id="anon-payload" class="p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface overflow-x-auto tabular-nums leading-relaxed">[
+  { &#34;room&#34;: &#34;B4&#34;, &#34;row&#34;: 4, &#34;seat&#34;: 12, &#34;ts&#34;: &#34;2026-10-14T10:15&#34; },
+  { &#34;room&#34;: &#34;A1&#34;, &#34;row&#34;: 8, &#34;seat&#34;: 5,  &#34;ts&#34;: &#34;2026-10-14T08:30&#34; },
+  { &#34;room&#34;: &#34;C12&#34;, &#34;row&#34;: 2, &#34;seat&#34;: 9, &#34;ts&#34;: &#34;2026-10-13T14:10&#34; },
+  { &#34;room&#34;: &#34;B4&#34;, &#34;row&#34;: 3, &#34;seat&#34;: 14, &#34;ts&#34;: &#34;2026-10-12T11:00&#34; },
+  { &#34;room&#34;: &#34;D2&#34;, &#34;row&#34;: 1, &#34;seat&#34;: 4,  &#34;ts&#34;: &#34;2026-10-12T09:15&#34; }
+]</pre>
+
+        <div class="flex items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="material-symbols-outlined text-[16px] text-privacy-emerald shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+          <span class="font-body text-body-sm" data-design-text-token="body-sm">
+            No name, email, or student ID is attached to this export.
+          </span>
+        </div>
+      </section>
+
+      <!-- Action CTAs -->
+      <section class="flex flex-col gap-gutter-sm">
+        <!-- COMPONENT: button-alert -->
+        <a href="mailto:covid-coordinator@university.edu?subject=QRoom%20Anonymized%207-Day%20Seat%20Log&amp;body=Anonymized%207-day%20seating%20log%20attached%20below." data-component-id="button-alert" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-alert-amber text-on-alert-amber font-label text-label-lg transition-colors duration-state-change hover:opacity-95">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mail</span>
+          <span data-design-text-token="label-lg">Send to COVID Coordinator</span>
+        </a>
+
+        <!-- COMPONENT: button-secondary -->
+        <button id="copy-log-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>
+          <span id="copy-label" data-design-text-token="label-lg">Copy Anonymized Log</span>
+        </button>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (Shell Parity) -->
+    <!-- COMPONENT: tabs-with-icon -->
+    <nav data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" aria-label="QRoom primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-light-surface-container dark:bg-dark-surface-container border-t border-light-outline-variant dark:border-dark-outline-variant px-gutter-lg py-gutter-sm">
+      <div role="tablist" class="grid grid-cols-3 gap-gutter-sm">
+        <button role="tab" id="tab-scan" aria-selected="false" tabindex="-1" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">qr_code_scanner</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Scan</span>
+        </button>
+        <button role="tab" id="tab-log" aria-selected="false" tabindex="-1" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">history</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">My Log</span>
+        </button>
+        <button role="tab" id="tab-report" aria-selected="true" tabindex="0" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-primary dark:text-dark-primary">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">health_and_safety</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">COVID Report</span>
+        </button>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+    themeToggle.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+    });
+
+    const copyBtn = document.getElementById('copy-log-btn');
+    const copyLabel = document.getElementById('copy-label');
+    copyBtn.addEventListener('click', () => {
+      copyLabel.textContent = 'Copied to Clipboard';
+      setTimeout(() => { copyLabel.textContent = 'Copy Anonymized Log'; }, 2000);
+    });
+  </script>
+
+
+</body></html>

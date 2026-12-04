@@ -1,0 +1,308 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QRoom — Manual Seat Entry</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'academic-blue': '#2563EB',
+        'privacy-emerald': '#10B981',
+        'on-privacy-emerald': '#002113',
+        'alert-amber': '#F59E0B',
+        'on-alert-amber': '#2A1700',
+        'light-primary': '#2563EB',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EEF0FF',
+        'light-on-primary-container': '#002A78',
+        'light-secondary': '#006C49',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#BEFFDB',
+        'light-on-secondary-container': '#003824',
+        'light-warning-container': '#FFEEDE',
+        'light-on-warning-container': '#472A00',
+        'light-surface': '#F8FAFC',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#E2E8F0',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#94A3B8',
+        'light-outline-variant': '#E2E8F0',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'dark-primary': '#2563EB',
+        'dark-on-primary': '#FFFFFF',
+        'dark-primary-container': '#1E3A8A',
+        'dark-on-primary-container': '#DBE1FF',
+        'dark-secondary': '#10B981',
+        'dark-on-secondary': '#002113',
+        'dark-secondary-container': '#003824',
+        'dark-on-secondary-container': '#BEFFDB',
+        'dark-warning-container': '#472A00',
+        'dark-on-warning-container': '#FFEEDE',
+        'dark-surface': '#0F172A',
+        'dark-surface-container-low': '#0B1120',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#334155',
+        'dark-on-surface': '#F8FAFC',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#334155',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto flex flex-col bg-light-surface dark:bg-dark-surface relative overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Background Home Header (Context) -->
+    <header aria-hidden="true" class="px-gutter-lg py-gutter-md flex items-center justify-between border-b border-light-outline-variant dark:border-dark-outline-variant pointer-events-none">
+      <div class="flex items-center gap-gutter-sm">
+        <svg class="w-7 h-7 text-academic-blue" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="3" y="3" width="26" height="26" rx="7" stroke="currentColor" stroke-width="2.5"></rect>
+          <rect x="8.5" y="8.5" width="6" height="6" rx="1.5" fill="currentColor"></rect>
+          <rect x="17.5" y="8.5" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="2"></rect>
+          <rect x="8.5" y="17.5" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="2"></rect>
+          <path d="M18 18L26.5 26.5" stroke="currentColor" stroke-width="2.75" stroke-linecap="round"></path>
+        </svg>
+        <span class="font-headline text-headline-sm" data-design-text-token="headline-sm">QRoom</span>
+      </div>
+      <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">100% On-Device • Private</span>
+    </header>
+
+    <!-- Dimmed Scrim Overlay -->
+    <div class="fixed inset-0 max-w-[390px] mx-auto bg-light-on-surface/25 z-10"></div>
+
+    <!-- Bottom Sheet Modal -->
+    <section role="dialog" aria-modal="true" aria-labelledby="manual-entry-title" class="mt-auto relative z-20 rounded-t-xl bg-light-surface-container dark:bg-dark-surface-container border-t border-light-outline-variant dark:border-dark-outline-variant px-gutter-lg pt-gutter-md pb-gutter-xl shadow-lg flex flex-col gap-gutter-lg">
+      <!-- Drag Handle -->
+      <div class="w-10 h-1 rounded-full bg-light-outline-variant dark:bg-dark-outline-variant mx-auto"></div>
+
+      <!-- Modal Header -->
+      <div class="flex items-start justify-between gap-gutter-md">
+        <div>
+          <h1 id="manual-entry-title" class="font-headline text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg-mobile">
+            Enter Seat Manually
+          </h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+            For damaged, obscured, or missing seat QR stickers.
+          </p>
+        </div>
+        <button type="button" aria-label="Close manual entry" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Step 1: Searchable Classroom Dropdown -->
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="room-search" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">
+          1. Classroom / Auditorium
+        </label>
+        <div class="relative">
+          <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-gutter-md top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <select id="room-search" class="w-full pl-10 pr-gutter-lg py-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <option value="Room B4" selected>Room B4 — Science Lecture Hall</option>
+            <option value="Room A1">Room A1 — Main Auditorium</option>
+            <option value="Room C12">Room C12 — Engineering Lab</option>
+            <option value="Room D2">Room D2 — Humanities Seminar</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Step 2: Visual Row & Seat Picker -->
+      <div class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">
+            2. Row &amp; Seat Picker
+          </span>
+          <span id="seat-preview" class="font-mono text-mono-sm text-light-primary dark:text-dark-on-primary-container bg-light-primary-container dark:bg-dark-primary-container px-gutter-sm py-gutter-xs rounded-full tabular-nums" data-design-text-token="mono-sm">
+            Room B4 • Row 04 • Seat 12
+          </span>
+        </div>
+
+        <!-- Row Selector Pills -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Row (adapts to room layout)</span>
+          <div id="row-grid" class="grid grid-cols-6 gap-gutter-xs">
+            <button type="button" data-row="01" class="row-btn py-gutter-sm rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-high font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">R01</button>
+            <button type="button" data-row="02" class="row-btn py-gutter-sm rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-high font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">R02</button>
+            <button type="button" data-row="03" class="row-btn py-gutter-sm rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-high font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">R03</button>
+            <button type="button" data-row="04" class="row-btn py-gutter-sm rounded-md border border-light-primary bg-light-primary text-light-on-primary font-mono text-mono-sm tabular-nums">R04</button>
+            <button type="button" data-row="05" class="row-btn py-gutter-sm rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-high font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">R05</button>
+            <button type="button" data-row="06" class="row-btn py-gutter-sm rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-high font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">R06</button>
+          </div>
+        </div>
+
+        <!-- Seat Number Stepper + Quick Grid -->
+        <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Seat Number (Row 04 capacity: 16)</span>
+            <div class="flex items-center gap-gutter-xs">
+              <button id="seat-minus" type="button" aria-label="Decrease seat number" class="w-8 h-8 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-high flex items-center justify-center text-light-on-surface dark:text-dark-on-surface">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+              </button>
+              <span id="seat-value" class="w-9 text-center font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-md">12</span>
+              <button id="seat-plus" type="button" aria-label="Increase seat number" class="w-8 h-8 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-high flex items-center justify-center text-light-on-surface dark:text-dark-on-surface">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-6 gap-gutter-xs">
+            <button type="button" data-seat="08" class="seat-btn py-gutter-sm rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-high font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">08</button>
+            <button type="button" data-seat="09" class="seat-btn py-gutter-sm rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-high font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">09</button>
+            <button type="button" data-seat="10" class="seat-btn py-gutter-sm rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-high font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">10</button>
+            <button type="button" data-seat="11" class="seat-btn py-gutter-sm rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-high font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">11</button>
+            <button type="button" data-seat="12" class="seat-btn py-gutter-sm rounded-md border border-light-primary bg-light-primary text-light-on-primary font-mono text-mono-sm tabular-nums">12</button>
+            <button type="button" data-seat="13" class="seat-btn py-gutter-sm rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-high font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">13</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Auto-filled Date & Time -->
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="checkin-time" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">
+          3. Date &amp; Time
+        </label>
+        <div class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">schedule</span>
+            <input id="checkin-time" type="text" value="Now • Today, 10:15 AM" class="bg-transparent border-0 p-0 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface focus:ring-0 tabular-nums">
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Auto</span>
+        </div>
+      </div>
+
+      <!-- Primary CTA -->
+      <!-- COMPONENT: button-primary -->
+      <button id="save-seat-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change hover:opacity-95 active:scale-[0.99]">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
+        <span data-design-text-token="label-lg">Save Seat to Device</span>
+      </button>
+
+    </section>
+  </div>
+
+  <script>
+    let selectedRoom = 'Room B4';
+    let selectedRow = '04';
+    let selectedSeat = 12;
+
+    const preview = document.getElementById('seat-preview');
+    const seatVal = document.getElementById('seat-value');
+    const roomSelect = document.getElementById('room-search');
+
+    function updatePreview() {
+      const seatStr = String(selectedSeat).padStart(2, '0');
+      seatVal.textContent = seatStr;
+      preview.textContent = `${selectedRoom} • Row ${selectedRow} • Seat ${seatStr}`;
+    }
+
+    roomSelect.addEventListener('change', (e) => {
+      selectedRoom = e.target.value;
+      updatePreview();
+    });
+
+    document.querySelectorAll('.row-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.row-btn').forEach(b => {
+          b.className = 'row-btn py-gutter-sm rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-high font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums';
+        });
+        btn.className = 'row-btn py-gutter-sm rounded-md border border-light-primary bg-light-primary text-light-on-primary font-mono text-mono-sm tabular-nums';
+        selectedRow = btn.dataset.row;
+        updatePreview();
+      });
+    });
+
+    document.querySelectorAll('.seat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.seat-btn').forEach(b => {
+          b.className = 'seat-btn py-gutter-sm rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-high font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums';
+        });
+        btn.className = 'seat-btn py-gutter-sm rounded-md border border-light-primary bg-light-primary text-light-on-primary font-mono text-mono-sm tabular-nums';
+        selectedSeat = parseInt(btn.dataset.seat, 10);
+        updatePreview();
+      });
+    });
+
+    document.getElementById('seat-minus').addEventListener('click', () => {
+      if (selectedSeat > 1) { selectedSeat--; updatePreview(); }
+    });
+    document.getElementById('seat-plus').addEventListener('click', () => {
+      if (selectedSeat < 16) { selectedSeat++; updatePreview(); }
+    });
+  </script>
+
+
+</body></html>

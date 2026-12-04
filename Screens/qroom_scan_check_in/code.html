@@ -1,0 +1,289 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QRoom — Scan &amp; Check-In</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'academic-blue': '#2563EB',
+        'privacy-emerald': '#10B981',
+        'on-privacy-emerald': '#002113',
+        'alert-amber': '#F59E0B',
+        'on-alert-amber': '#2A1700',
+        'light-primary': '#2563EB',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EEF0FF',
+        'light-on-primary-container': '#002A78',
+        'light-secondary': '#006C49',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#BEFFDB',
+        'light-on-secondary-container': '#003824',
+        'light-warning-container': '#FFEEDE',
+        'light-on-warning-container': '#472A00',
+        'light-surface': '#F8FAFC',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#E2E8F0',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#94A3B8',
+        'light-outline-variant': '#E2E8F0',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'dark-primary': '#2563EB',
+        'dark-on-primary': '#FFFFFF',
+        'dark-primary-container': '#1E3A8A',
+        'dark-on-primary-container': '#DBE1FF',
+        'dark-secondary': '#10B981',
+        'dark-on-secondary': '#002113',
+        'dark-secondary-container': '#003824',
+        'dark-on-secondary-container': '#BEFFDB',
+        'dark-warning-container': '#472A00',
+        'dark-on-warning-container': '#FFEEDE',
+        'dark-surface': '#0F172A',
+        'dark-surface-container-low': '#0B1120',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#334155',
+        'dark-on-surface': '#F8FAFC',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#334155',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    @keyframes scanLaser {
+      0%, 100% { transform: translateY(18px); opacity: 0.7; }
+      50% { transform: translateY(206px); opacity: 1; }
+    }
+    .qr-laser {
+      animation: scanLaser 2.6s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-state-change">
+  <div class="min-h-[884px] max-w-[390px] mx-auto flex flex-col bg-light-surface dark:bg-dark-surface relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header -->
+    <header class="sticky top-0 z-20 bg-light-surface/95 dark:bg-dark-surface/95 border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <!-- Geometric QRoom Logo with QR corner finder motif -->
+        <svg class="w-7 h-7 shrink-0 text-academic-blue" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="3" y="3" width="26" height="26" rx="7" stroke="currentColor" stroke-width="2.5"></rect>
+          <rect x="8.5" y="8.5" width="6" height="6" rx="1.5" fill="currentColor"></rect>
+          <rect x="17.5" y="8.5" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="2"></rect>
+          <rect x="8.5" y="17.5" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="2"></rect>
+          <path d="M18 18L26.5 26.5" stroke="currentColor" stroke-width="2.75" stroke-linecap="round"></path>
+        </svg>
+        <span class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface tracking-tight" data-design-text-token="headline-sm">QRoom</span>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <!-- COMPONENT: badge-privacy -->
+        <span data-component-id="badge-privacy" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm whitespace-nowrap">
+          <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified_user</span>
+          <span data-design-text-token="label-sm">100% On-Device • Private</span>
+        </span>
+
+        <!-- COMPONENT: button-icon -->
+        <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high shrink-0">
+          <span id="theme-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-gutter-lg py-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Page Intro -->
+      <section class="flex flex-col gap-gutter-xs">
+        <h1 class="font-headline text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="headline-lg-mobile">
+          Instant Seat Check-In
+        </h1>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Scan the QRoom QR sticker on your classroom seat.
+        </p>
+      </section>
+
+      <!-- Hero Action Card: Live QR Viewfinder -->
+      <section class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <!-- Camera Viewport -->
+        <div class="relative w-full aspect-square max-h-[272px] rounded-md bg-dark-surface-container-low overflow-hidden flex items-center justify-center">
+          <!-- Simulated subtle classroom desk surface in camera -->
+          <div class="absolute inset-0 flex flex-col items-center justify-center gap-gutter-sm pointer-events-none">
+            <span class="material-symbols-outlined text-[56px] text-dark-on-surface-variant" aria-hidden="true">qr_code_2</span>
+            <span class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">CAMERA ACTIVE • READY</span>
+          </div>
+
+          <!-- Corner Brackets -->
+          <div class="relative w-56 h-56 pointer-events-none">
+            <span class="absolute top-0 left-0 w-8 h-8 border-t-4 border-l-4 border-academic-blue rounded-tl-md"></span>
+            <span class="absolute top-0 right-0 w-8 h-8 border-t-4 border-r-4 border-academic-blue rounded-tr-md"></span>
+            <span class="absolute bottom-0 left-0 w-8 h-8 border-b-4 border-l-4 border-academic-blue rounded-bl-md"></span>
+            <span class="absolute bottom-0 right-0 w-8 h-8 border-b-4 border-r-4 border-academic-blue rounded-br-md"></span>
+
+            <!-- Scanning Laser Line -->
+            <div class="qr-laser absolute left-2 right-2 h-0.5 bg-privacy-emerald shadow-sm"></div>
+          </div>
+
+          <!-- Top-right Camera Status Pill -->
+          <div class="absolute top-gutter-md left-gutter-md inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-dark-surface/80 text-dark-on-surface">
+            <span class="w-2 h-2 rounded-full bg-privacy-emerald"></span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Local Scanner</span>
+          </div>
+
+          <!-- Flashlight Toggle Button -->
+          <button id="flash-toggle" type="button" aria-label="Toggle flashlight" aria-pressed="false" class="absolute bottom-gutter-md right-gutter-md inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-dark-surface-container/90 text-dark-on-surface border border-dark-outline-variant transition-colors duration-state-change hover:bg-dark-surface-container-high">
+            <span id="flash-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">flashlight_off</span>
+            <span id="flash-label" class="font-label text-label-sm" data-design-text-token="label-sm">Flash</span>
+          </button>
+        </div>
+
+        <!-- Viewfinder Footer Info -->
+        <div class="flex items-center justify-between gap-gutter-sm px-gutter-xs">
+          <div class="flex items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span class="material-symbols-outlined text-[16px] text-privacy-emerald" aria-hidden="true">lock</span>
+            <span class="font-body text-body-sm" data-design-text-token="body-sm">Stored only in browser storage</span>
+          </div>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">30d auto-purge</span>
+        </div>
+      </section>
+
+      <!-- Fallback Action -->
+      <!-- COMPONENT: button-with-icon -->
+      <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high">
+        <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" aria-hidden="true">keyboard</span>
+        <span data-design-text-token="label-lg">Can&#39;t scan? Enter Seat Manually</span>
+      </button>
+
+      <!-- Last Check-In Status Banner -->
+      <!-- COMPONENT: card-interactive -->
+      <a href="#my-log" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-full rounded-lg bg-light-secondary-container dark:bg-dark-secondary-container border border-privacy-emerald/30 p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change hover:opacity-95">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <span class="material-symbols-outlined text-[22px] text-light-on-secondary-container dark:text-dark-on-secondary-container shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+          <div class="min-w-0">
+            <p class="font-label text-label-sm text-light-on-secondary-container dark:text-dark-on-secondary-container" data-design-text-token="label-sm">Last Check-In Verified</p>
+            <p class="font-mono text-mono-sm text-light-on-secondary-container dark:text-dark-on-secondary-container tabular-nums truncate" data-design-text-token="mono-sm">Logged: Room B4 • Row 04, Seat 12 • Today, 10:15 AM</p>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-[18px] text-light-on-secondary-container dark:text-dark-on-secondary-container shrink-0" aria-hidden="true">chevron_right</span>
+      </a>
+
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <!-- COMPONENT: tabs-with-icon -->
+    <nav data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" aria-label="QRoom primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-light-surface-container dark:bg-dark-surface-container border-t border-light-outline-variant dark:border-dark-outline-variant px-gutter-lg py-gutter-sm">
+      <div role="tablist" class="grid grid-cols-3 gap-gutter-sm">
+        <button role="tab" id="tab-scan" aria-selected="true" tabindex="0" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-primary dark:text-dark-primary">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">qr_code_scanner</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Scan</span>
+        </button>
+        <button role="tab" id="tab-log" aria-selected="false" tabindex="-1" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">history</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">My Log</span>
+        </button>
+        <button role="tab" id="tab-report" aria-selected="false" tabindex="-1" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">health_and_safety</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">COVID Report</span>
+        </button>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+    themeToggle.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+    });
+
+    const flashToggle = document.getElementById('flash-toggle');
+    const flashIcon = document.getElementById('flash-icon');
+    const flashLabel = document.getElementById('flash-label');
+    flashToggle.addEventListener('click', () => {
+      const active = flashToggle.getAttribute('aria-pressed') === 'true';
+      flashToggle.setAttribute('aria-pressed', String(!active));
+      flashIcon.textContent = !active ? 'flashlight_on' : 'flashlight_off';
+      flashLabel.textContent = !active ? 'Flash On' : 'Flash';
+    });
+  </script>
+
+
+</body></html>

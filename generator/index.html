@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      try {
+        const stored = localStorage.getItem('color-scheme');
+        const meta = document.querySelector('meta[name="color-scheme"]');
+        if (stored === 'dark' || stored === 'light') {
+          meta.content = stored;
+          document.documentElement.classList.toggle('dark', stored === 'dark');
+        } else {
+          meta.content = 'light dark';
+          const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.classList.toggle('dark', prefersDark);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <title>QRoom — QR Sticker Generator</title>
+  <link rel="icon" href="../favicon.ico" type="image/x-icon">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'academic-blue': '#2563EB',
+            'privacy-emerald': '#10B981',
+            'on-privacy-emerald': '#002113',
+            'alert-amber': '#F59E0B',
+            'on-alert-amber': '#2A1700',
+            'light-primary': '#2563EB',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#EEF0FF',
+            'light-on-primary-container': '#002A78',
+            'light-secondary': '#006C49',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#BEFFDB',
+            'light-on-secondary-container': '#003824',
+            'light-surface': '#F8FAFC',
+            'light-surface-container-low': '#F1F5F9',
+            'light-surface-container': '#FFFFFF',
+            'light-surface-container-high': '#E2E8F0',
+            'light-on-surface': '#0F172A',
+            'light-on-surface-variant': '#475569',
+            'light-outline': '#94A3B8',
+            'light-outline-variant': '#E2E8F0',
+            'dark-primary': '#2563EB',
+            'dark-on-primary': '#FFFFFF',
+            'dark-primary-container': '#1E3A8A',
+            'dark-on-primary-container': '#DBE1FF',
+            'dark-secondary': '#10B981',
+            'dark-on-secondary': '#002113',
+            'dark-secondary-container': '#003824',
+            'dark-on-secondary-container': '#BEFFDB',
+            'dark-surface': '#0F172A',
+            'dark-surface-container-low': '#0B1120',
+            'dark-surface-container': '#1E293B',
+            'dark-surface-container-high': '#334155',
+            'dark-on-surface': '#F8FAFC',
+            'dark-on-surface-variant': '#94A3B8',
+            'dark-outline': '#64748B',
+            'dark-outline-variant': '#334155',
+          },
+          borderRadius: {
+            'sm': '8px',
+            'DEFAULT': '12px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '12px',
+            'gutter-lg': '16px',
+            'gutter-xl': '24px',
+          },
+          fontFamily: {
+            'headline': ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            'body': ['"Inter"', 'system-ui', 'sans-serif'],
+            'label': ['"Inter"', 'system-ui', 'sans-serif'],
+            'mono': ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+          fontSize: {
+            'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+            'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+            'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '-0.2px', fontWeight: '600' }],
+            'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <script defer src="./qrcode.min.js"></script>
+  <style>
+    :root { color-scheme: light dark; }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
+    :root:has(> head > meta[name="color-scheme"][content="light"]) { color-scheme: light; }
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .qr-box canvas, .qr-box img {
+      width: 64px !important;
+      height: 64px !important;
+      display: block;
+    }
+    @page {
+      size: A4;
+      margin: 0;
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-canvas {
+        padding: 0 !important;
+        background: #ffffff !important;
+        display: block !important;
+      }
+      .print-page {
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+        padding: 21.3mm 8mm !important;
+        width: 210mm !important;
+        min-height: 297mm !important;
+        break-after: page;
+        page-break-after: always;
+      }
+      .print-page:last-child {
+        break-after: auto;
+        page-break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen grid grid-cols-1 lg:grid-cols-[380px_1fr]">
+
+    <!-- Left Sidebar (Controls) -->
+    <aside class="no-print bg-light-surface-container dark:bg-dark-surface-container border-b lg:border-b-0 lg:border-r border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-xl">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand Header -->
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <a href="../index.html" class="flex items-center gap-gutter-sm" title="Back to QRoom App">
+              <svg class="w-8 h-8 shrink-0 text-academic-blue" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <rect x="3" y="3" width="26" height="26" rx="7" stroke="currentColor" stroke-width="2.5"></rect>
+                <rect x="8.5" y="8.5" width="6" height="6" rx="1.5" fill="currentColor"></rect>
+                <rect x="17.5" y="8.5" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="2"></rect>
+                <rect x="8.5" y="17.5" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="2"></rect>
+                <path d="M18 18L26.5 26.5" stroke="currentColor" stroke-width="2.75" stroke-linecap="round"></path>
+              </svg>
+              <div>
+                <span class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface block">QRoom</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">/generator • Staff Tool</span>
+              </div>
+            </a>
+          </div>
+
+          <button id="theme-toggle" type="button" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface">
+            <span id="theme-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+          </button>
+        </header>
+
+        <!-- Drag & Drop JSON Uploader -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
+            Room Layout JSON
+          </span>
+          <label id="drop-zone" for="file-input" class="cursor-pointer rounded-lg border-2 border-dashed border-light-outline dark:border-dark-outline bg-light-surface-container-low dark:bg-dark-surface-container-high p-gutter-lg flex flex-col items-center text-center gap-gutter-sm hover:border-light-primary transition-colors">
+            <span class="material-symbols-outlined text-[28px] text-light-primary" aria-hidden="true">upload_file</span>
+            <p id="file-status-title" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">
+              Loading rooms.json…
+            </p>
+            <p id="file-status-meta" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Drop a custom .json file or click to browse
+            </p>
+            <input id="file-input" type="file" accept=".json,application/json" class="sr-only">
+          </label>
+        </div>
+
+        <!-- Classroom Selector -->
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="classroom-select" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
+            Classroom / Auditorium
+          </label>
+          <select id="classroom-select" class="w-full px-gutter-md py-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"></select>
+        </div>
+
+        <!-- Row Filter (keeps large rooms fast) -->
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="row-filter" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
+            Row Selection
+          </label>
+          <select id="row-filter" class="w-full px-gutter-md py-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"></select>
+        </div>
+
+        <!-- Label Sheet Preset Selector -->
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="preset-select" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
+            Label Sheet Preset
+          </label>
+          <select id="preset-select" class="w-full px-gutter-md py-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <option value="a4-12" selected>A4 • 12 Labels • 97×42.4mm</option>
+            <option value="a4-24">A4 • 24 Labels • 63.5×33.9mm</option>
+            <option value="letter-10">US Letter • 10 Labels • 4×2in</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Print CTA -->
+      <div class="flex flex-col gap-gutter-sm">
+        <button id="print-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-95">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">print</span>
+          <span>Print Labels</span>
+        </button>
+        <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-center">
+          100% static client-side generation
+        </p>
+      </div>
+    </aside>
+
+    <!-- Right Canvas: Live Print Preview -->
+    <main class="print-canvas bg-light-surface-container-low dark:bg-dark-surface p-gutter-xl flex flex-col items-center justify-start gap-gutter-lg overflow-auto">
+      <!-- Preview Toolbar -->
+      <div class="no-print w-full max-w-[794px] flex items-center justify-between gap-gutter-md flex-wrap">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Live Print Preview</span>
+          <span id="preview-badge" class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm">
+            0 Stickers
+          </span>
+        </div>
+        <span id="sheet-dimensions" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+          210mm × 297mm (A4)
+        </span>
+      </div>
+
+      <!-- Pages Container -->
+      <div id="pages-container" class="w-full max-w-[794px] flex flex-col gap-gutter-xl items-center"></div>
+    </main>
+  </div>
+
+  <script>
+    'use strict';
+
+    const PRESETS = {
+      'a4-12': { cols: 2, rows: 6, label: '210mm × 297mm (A4)' },
+      'a4-24': { cols: 3, rows: 8, label: '210mm × 297mm (A4)' },
+      'letter-10': { cols: 2, rows: 5, label: '215.9mm × 279.4mm (Letter)' },
+    };
+
+    let rooms = [];
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+    const fileInput = document.getElementById('file-input');
+    const dropZone = document.getElementById('drop-zone');
+    const fileStatusTitle = document.getElementById('file-status-title');
+    const fileStatusMeta = document.getElementById('file-status-meta');
+    const classroomSelect = document.getElementById('classroom-select');
+    const rowFilter = document.getElementById('row-filter');
+    const presetSelect = document.getElementById('preset-select');
+    const pagesContainer = document.getElementById('pages-container');
+    const previewBadge = document.getElementById('preview-badge');
+    const sheetDimensions = document.getElementById('sheet-dimensions');
+    const printBtn = document.getElementById('print-btn');
+
+    // Theme
+    function applyTheme() {
+      let stored = null;
+      try { stored = localStorage.getItem('color-scheme'); } catch (e) {}
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const isDark = stored === 'dark' || (stored !== 'light' && prefersDark);
+      document.documentElement.classList.toggle('dark', isDark);
+      themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+    }
+    applyTheme();
+    themeToggle.addEventListener('click', () => {
+      const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+      const sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      try {
+        if (next === sys) localStorage.removeItem('color-scheme');
+        else localStorage.setItem('color-scheme', next);
+      } catch (e) {}
+      applyTheme();
+    });
+
+    // Load default ../json/rooms.json
+    window.addEventListener('DOMContentLoaded', async () => {
+      try {
+        const res = await fetch('../json/rooms.json');
+        const data = await res.json();
+        loadRoomsData(data, 'rooms.json');
+      } catch (err) {
+        fileStatusTitle.textContent = 'Upload rooms JSON';
+        fileStatusMeta.textContent = 'Could not auto-load ../json/rooms.json';
+      }
+    });
+
+    // File upload & drag/drop
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) readJsonFile(file);
+    });
+
+    dropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropZone.classList.add('border-light-primary');
+    });
+    dropZone.addEventListener('dragleave', () => {
+      dropZone.classList.remove('border-light-primary');
+    });
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('border-light-primary');
+      const file = e.dataTransfer.files[0];
+      if (file) readJsonFile(file);
+    });
+
+    function readJsonFile(file) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          loadRoomsData(data, file.name);
+        } catch {
+          fileStatusTitle.textContent = 'Invalid JSON file';
+          fileStatusMeta.textContent = 'Please select a valid QRoom rooms JSON';
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function loadRoomsData(data, fileName) {
+      rooms = Array.isArray(data.rooms) ? data.rooms : [];
+      classroomSelect.innerHTML = '';
+      rooms.forEach((r, idx) => {
+        const opt = document.createElement('option');
+        opt.value = String(idx);
+        opt.textContent = r.roomName;
+        classroomSelect.appendChild(opt);
+      });
+      fileStatusTitle.textContent = `${fileName} loaded (${rooms.length} rooms)`;
+      populateRowFilter();
+      renderPages();
+    }
+
+    function getSelectedRoom() {
+      return rooms[Number(classroomSelect.value)] || null;
+    }
+
+    function getTotalRows(room) {
+      if (!room || !room.standardRows) return 0;
+      return Number(room.standardRows.nrows || 0) + (room.exceptRows ? room.exceptRows.length : 0);
+    }
+
+    function populateRowFilter() {
+      const room = getSelectedRoom();
+      rowFilter.innerHTML = '';
+      if (!room) return;
+
+      const totalRows = getTotalRows(room);
+      const totalEstimated = totalRows * Number(room.standardRows.nseats || 0);
+      fileStatusMeta.textContent = `standardRows: ${room.standardRows.nrows}×${room.standardRows.nseats} • exceptRows: ${room.exceptRows ? room.exceptRows.length : 0}`;
+
+      if (totalEstimated <= 120) {
+        const allOpt = document.createElement('option');
+        allOpt.value = 'all';
+        allOpt.textContent = `All Rows (1–${totalRows})`;
+        rowFilter.appendChild(allOpt);
+      }
+
+      for (let r = 1; r <= totalRows; r++) {
+        const opt = document.createElement('option');
+        opt.value = String(r);
+        opt.textContent = `Row ${String(r).padStart(2, '0')}`;
+        rowFilter.appendChild(opt);
+      }
+
+      if (totalEstimated > 120) {
+        const allOpt = document.createElement('option');
+        allOpt.value = 'all';
+        allOpt.textContent = `All Rows (1–${totalRows}, ${totalEstimated}+ stickers)`;
+        rowFilter.appendChild(allOpt);
+      }
+    }
+
+    function buildSeatsList(room) {
+      const seats = [];
+      const totalRows = getTotalRows(room);
+      const exceptMap = new Map();
+      (room.exceptRows || []).forEach((er) => exceptMap.set(Number(er.rowid), Number(er.nseats)));
+
+      const filterVal = rowFilter.value;
+      for (let r = 1; r <= totalRows; r++) {
+        if (filterVal !== 'all' && Number(filterVal) !== r) continue;
+        const nseats = exceptMap.has(r) ? exceptMap.get(r) : Number(room.standardRows.nseats);
+        for (let s = 1; s <= nseats; s++) {
+          seats.push({ row: r, seat: s });
+        }
+      }
+      return seats;
+    }
+
+    function renderPages() {
+      const room = getSelectedRoom();
+      pagesContainer.innerHTML = '';
+      if (!room) return;
+
+      const preset = PRESETS[presetSelect.value] || PRESETS['a4-12'];
+      sheetDimensions.textContent = preset.label;
+      const perPage = preset.cols * preset.rows;
+      const seats = buildSeatsList(room);
+      const totalPages = Math.max(1, Math.ceil(seats.length / perPage));
+
+      previewBadge.textContent = `Page 1 of ${totalPages} • ${seats.length} Stickers`;
+
+      for (let p = 0; p < totalPages; p++) {
+        const pageSeats = seats.slice(p * perPage, (p + 1) * perPage);
+        const pageDiv = document.createElement('div');
+        pageDiv.className = 'print-page w-full rounded-lg bg-white text-slate-900 border border-light-outline-variant p-gutter-xl shadow-md';
+
+        const grid = document.createElement('div');
+        grid.className = `grid gap-gutter-md ${preset.cols === 3 ? 'grid-cols-3' : 'grid-cols-2'}`;
+        pageDiv.appendChild(grid);
+        pagesContainer.appendChild(pageDiv);
+
+        pageSeats.forEach((item, idx) => {
+          const card = document.createElement('div');
+          card.className = 'rounded-md border border-slate-200 bg-white p-gutter-md flex items-center gap-gutter-md';
+
+          const qrId = `qr-${p}-${idx}`;
+          const rowStr = String(item.row).padStart(2, '0');
+          const seatStr = String(item.seat).padStart(2, '0');
+
+          card.innerHTML = `
+            <div id="${qrId}" class="qr-box shrink-0 w-16 h-16 bg-white flex items-center justify-center"></div>
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="font-headline text-label-lg text-academic-blue">QRoom</span>
+                <span class="font-label text-label-sm text-emerald-900 bg-emerald-100 px-gutter-xs rounded-sm">Private</span>
+              </div>
+              <p class="font-mono text-mono-md text-slate-900 tabular-nums truncate">
+                ${room.roomName} | R${rowStr} | S${seatStr}
+              </p>
+              <p class="font-body text-body-sm text-slate-600">
+                Scan to log seat • 100% Private
+              </p>
+            </div>
+          `;
+          grid.appendChild(card);
+
+          if (typeof QRCode !== 'undefined') {
+            new QRCode(document.getElementById(qrId), {
+              text: JSON.stringify({ room: room.roomName, row: item.row, seat: item.seat }),
+              width: 128,
+              height: 128,
+              correctLevel: QRCode.CorrectLevel.M,
+            });
+          }
+        });
+      }
+    }
+
+    classroomSelect.addEventListener('change', () => {
+      populateRowFilter();
+      renderPages();
+    });
+    rowFilter.addEventListener('change', renderPages);
+    presetSelect.addEventListener('change', renderPages);
+    printBtn.addEventListener('click', () => window.print());
+  </script>
+</body>
+</html>
