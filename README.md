@@ -1,3 +1,5 @@
+> 🌐 Also available in [Greek (Ελληνικά)](README.el.md)
+
 # QRoom
 
 A privacy-first, QR-code based Progressive Web App (PWA) to help students log their classroom seating on-device and facilitate anonymized COVID-19 contact tracing.
