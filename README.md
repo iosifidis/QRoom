@@ -4,8 +4,6 @@
 
 A privacy-first, QR-code based Progressive Web App (PWA) to help students log their classroom seating on-device and facilitate anonymized COVID-19 contact tracing.
 
-Originally created as **COCOTR@CE** at the Computer Engineering and Informatics Department (CEID), University of Patras, and upgraded to **QRoom** with a modern Material You / Academic Minimalist interface, dark mode support, and zero-PII anonymized reporting.
-
 ## Key Features
 
 - **100% On-Device & Private:** Seating logs are stored exclusively in the browser's `IndexedDB` (`recordsDB`). Nothing is ever sent to a server.
@@ -52,5 +50,4 @@ Edit `json/contactpersons.json` to set the recipient email addresses used by the
 ## License & Credits
 
 - Provided under the **Apache 2.0 License** (see [LICENSE](LICENSE)).
-- Originally created by **Andreas Komninos** (CEID, University of Patras, 2021).
 - Powered by [ZXing TypeScript Library](https://github.com/zxing-js/library), [QRCode.js](https://davidshimjs.github.io/qrcodejs/), [idb](https://github.com/jakearchibald/idb), and [Tailwind CSS](https://tailwindcss.com/).
