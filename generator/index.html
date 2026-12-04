@@ -174,19 +174,24 @@
               </svg>
               <div>
                 <span class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface block">QRoom</span>
-                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">/generator • Staff Tool</span>
+                <span data-i18n="staffTool" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">/generator • Staff Tool</span>
               </div>
             </a>
           </div>
 
-          <button id="theme-toggle" type="button" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface">
-            <span id="theme-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
-          </button>
+          <div class="flex items-center gap-gutter-sm">
+            <button id="lang-toggle" type="button" aria-label="Switch language" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-mono text-mono-sm">
+              <span id="lang-label">EN</span>
+            </button>
+            <button id="theme-toggle" type="button" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface">
+              <span id="theme-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+            </button>
+          </div>
         </header>
 
         <!-- Drag & Drop JSON Uploader -->
         <div class="flex flex-col gap-gutter-xs">
-          <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
+          <span data-i18n="roomJsonLabel" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
             Room Layout JSON
           </span>
           <label id="drop-zone" for="file-input" class="cursor-pointer rounded-lg border-2 border-dashed border-light-outline dark:border-dark-outline bg-light-surface-container-low dark:bg-dark-surface-container-high p-gutter-lg flex flex-col items-center text-center gap-gutter-sm hover:border-light-primary transition-colors">
@@ -203,7 +208,7 @@
 
         <!-- Classroom Selector -->
         <div class="flex flex-col gap-gutter-xs">
-          <label for="classroom-select" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
+          <label for="classroom-select" data-i18n="classroomLabel" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
             Classroom / Auditorium
           </label>
           <select id="classroom-select" class="w-full px-gutter-md py-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"></select>
@@ -211,7 +216,7 @@
 
         <!-- Row Filter (keeps large rooms fast) -->
         <div class="flex flex-col gap-gutter-xs">
-          <label for="row-filter" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
+          <label for="row-filter" data-i18n="rowFilterLabel" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
             Row Selection
           </label>
           <select id="row-filter" class="w-full px-gutter-md py-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"></select>
@@ -219,7 +224,7 @@
 
         <!-- Label Sheet Preset Selector -->
         <div class="flex flex-col gap-gutter-xs">
-          <label for="preset-select" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
+          <label for="preset-select" data-i18n="presetLabel" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
             Label Sheet Preset
           </label>
           <select id="preset-select" class="w-full px-gutter-md py-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
@@ -234,9 +239,9 @@
       <div class="flex flex-col gap-gutter-sm">
         <button id="print-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-95">
           <span class="material-symbols-outlined text-[20px]" aria-hidden="true">print</span>
-          <span>Print Labels</span>
+          <span data-i18n="printBtn">Print Labels</span>
         </button>
-        <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-center">
+        <p data-i18n="staticGenNote" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-center">
           100% static client-side generation
         </p>
       </div>
@@ -247,7 +252,7 @@
       <!-- Preview Toolbar -->
       <div class="no-print w-full max-w-[794px] flex items-center justify-between gap-gutter-md flex-wrap">
         <div class="flex items-center gap-gutter-sm">
-          <span class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Live Print Preview</span>
+          <span data-i18n="livePreview" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Live Print Preview</span>
           <span id="preview-badge" class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm">
             0 Stickers
           </span>
@@ -271,7 +276,58 @@
       'letter-10': { cols: 2, rows: 5, label: '215.9mm × 279.4mm (Letter)' },
     };
 
+    const GEN_I18N = {
+      en: {
+        staffTool: '/generator • Staff Tool',
+        roomJsonLabel: 'Room Layout JSON',
+        classroomLabel: 'Classroom / Auditorium',
+        rowFilterLabel: 'Row Selection',
+        presetLabel: 'Label Sheet Preset',
+        printBtn: 'Print Labels',
+        staticGenNote: '100% static client-side generation',
+        livePreview: 'Live Print Preview',
+        loadedRooms: (f, n) => `${f} loaded (${n} rooms)`,
+        allRows: (n, est) => est ? `All Rows (1–${n}, ${est}+ stickers)` : `All Rows (1–${n})`,
+        rowLabel: (r) => `Row ${String(r).padStart(2, '0')}`,
+        pageBadge: (pages, count) => `Page 1 of ${pages} • ${count} Stickers`,
+        privateBadge: 'Private',
+        stickerSub: 'Scan to log seat • 100% Private',
+        invalidJson: 'Invalid JSON file',
+        invalidJsonMeta: 'Please select a valid QRoom rooms JSON',
+        uploadPrompt: 'Upload rooms JSON',
+        uploadFailMeta: 'Could not auto-load ../json/rooms.json',
+      },
+      el: {
+        staffTool: '/generator • Εργαλείο Προσωπικού',
+        roomJsonLabel: 'Αρχείο JSON Αιθουσών',
+        classroomLabel: 'Αίθουσα / Αμφιθέατρο',
+        rowFilterLabel: 'Επιλογή Σειράς',
+        presetLabel: 'Μορφή Φύλλου Ετικετών',
+        printBtn: 'Εκτύπωση Ετικετών',
+        staticGenNote: '100% στατική παραγωγή στον browser',
+        livePreview: 'Ζωντανή Προεπισκόπηση Εκτύπωσης',
+        loadedRooms: (f, n) => `${f} φορτώθηκε (${n} αίθουσες)`,
+        allRows: (n, est) => est ? `Όλες οι Σειρές (1–${n}, ${est}+ ετικέτες)` : `Όλες οι Σειρές (1–${n})`,
+        rowLabel: (r) => `Σειρά ${String(r).padStart(2, '0')}`,
+        pageBadge: (pages, count) => `Σελίδα 1 από ${pages} • ${count} Ετικέτες`,
+        privateBadge: 'Ιδιωτικό',
+        stickerSub: 'Σάρωση για θέση • 100% Ιδιωτικό',
+        invalidJson: 'Μη έγκυρο αρχείο JSON',
+        invalidJsonMeta: 'Επιλέξτε ένα έγκυρο αρχείο JSON αιθουσών QRoom',
+        uploadPrompt: 'Μεταφόρτωση JSON αιθουσών',
+        uploadFailMeta: 'Αδυναμία αυτόματης φόρτωσης ../json/rooms.json',
+      }
+    };
+    let currentLang = 'en';
+    try {
+      const saved = localStorage.getItem('qroom-lang');
+      if (saved === 'el' || saved === 'en') currentLang = saved;
+    } catch (e) {}
+
     let rooms = [];
+    let loadedFileName = 'rooms.json';
+    const langToggle = document.getElementById('lang-toggle');
+    const langLabel = document.getElementById('lang-label');
     const themeToggle = document.getElementById('theme-toggle');
     const themeIcon = document.getElementById('theme-icon');
     const fileInput = document.getElementById('file-input');
@@ -306,15 +362,40 @@
       applyTheme();
     });
 
+    function applyGenLanguage() {
+      const t = GEN_I18N[currentLang];
+      document.documentElement.lang = currentLang;
+      langLabel.textContent = currentLang === 'en' ? 'EN' : 'ΕΛ';
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.dataset.i18n;
+        if (typeof t[key] === 'string') el.textContent = t[key];
+      });
+      if (rooms.length > 0) {
+        fileStatusTitle.textContent = t.loadedRooms(loadedFileName, rooms.length);
+        const prevVal = rowFilter.value;
+        populateRowFilter();
+        if (prevVal) rowFilter.value = prevVal;
+        renderPages();
+      }
+    }
+
+    langToggle.addEventListener('click', () => {
+      currentLang = currentLang === 'en' ? 'el' : 'en';
+      try { localStorage.setItem('qroom-lang', currentLang); } catch (e) {}
+      applyGenLanguage();
+    });
+
     // Load default ../json/rooms.json
     window.addEventListener('DOMContentLoaded', async () => {
+      applyGenLanguage();
       try {
         const res = await fetch('../json/rooms.json');
         const data = await res.json();
         loadRoomsData(data, 'rooms.json');
       } catch (err) {
-        fileStatusTitle.textContent = 'Upload rooms JSON';
-        fileStatusMeta.textContent = 'Could not auto-load ../json/rooms.json';
+        const t = GEN_I18N[currentLang];
+        fileStatusTitle.textContent = t.uploadPrompt;
+        fileStatusMeta.textContent = t.uploadFailMeta;
       }
     });
 
@@ -345,14 +426,16 @@
           const data = JSON.parse(reader.result);
           loadRoomsData(data, file.name);
         } catch {
-          fileStatusTitle.textContent = 'Invalid JSON file';
-          fileStatusMeta.textContent = 'Please select a valid QRoom rooms JSON';
+          const t = GEN_I18N[currentLang];
+          fileStatusTitle.textContent = t.invalidJson;
+          fileStatusMeta.textContent = t.invalidJsonMeta;
         }
       };
       reader.readAsText(file);
     }
 
     function loadRoomsData(data, fileName) {
+      loadedFileName = fileName;
       rooms = Array.isArray(data.rooms) ? data.rooms : [];
       classroomSelect.innerHTML = '';
       rooms.forEach((r, idx) => {
@@ -361,7 +444,7 @@
         opt.textContent = r.roomName;
         classroomSelect.appendChild(opt);
       });
-      fileStatusTitle.textContent = `${fileName} loaded (${rooms.length} rooms)`;
+      fileStatusTitle.textContent = GEN_I18N[currentLang].loadedRooms(fileName, rooms.length);
       populateRowFilter();
       renderPages();
     }
@@ -380,6 +463,7 @@
       rowFilter.innerHTML = '';
       if (!room) return;
 
+      const t = GEN_I18N[currentLang];
       const totalRows = getTotalRows(room);
       const totalEstimated = totalRows * Number(room.standardRows.nseats || 0);
       fileStatusMeta.textContent = `standardRows: ${room.standardRows.nrows}×${room.standardRows.nseats} • exceptRows: ${room.exceptRows ? room.exceptRows.length : 0}`;
@@ -387,21 +471,21 @@
       if (totalEstimated <= 120) {
         const allOpt = document.createElement('option');
         allOpt.value = 'all';
-        allOpt.textContent = `All Rows (1–${totalRows})`;
+        allOpt.textContent = t.allRows(totalRows, null);
         rowFilter.appendChild(allOpt);
       }
 
       for (let r = 1; r <= totalRows; r++) {
         const opt = document.createElement('option');
         opt.value = String(r);
-        opt.textContent = `Row ${String(r).padStart(2, '0')}`;
+        opt.textContent = t.rowLabel(r);
         rowFilter.appendChild(opt);
       }
 
       if (totalEstimated > 120) {
         const allOpt = document.createElement('option');
         allOpt.value = 'all';
-        allOpt.textContent = `All Rows (1–${totalRows}, ${totalEstimated}+ stickers)`;
+        allOpt.textContent = t.allRows(totalRows, totalEstimated);
         rowFilter.appendChild(allOpt);
       }
     }
@@ -428,13 +512,14 @@
       pagesContainer.innerHTML = '';
       if (!room) return;
 
+      const t = GEN_I18N[currentLang];
       const preset = PRESETS[presetSelect.value] || PRESETS['a4-12'];
       sheetDimensions.textContent = preset.label;
       const perPage = preset.cols * preset.rows;
       const seats = buildSeatsList(room);
       const totalPages = Math.max(1, Math.ceil(seats.length / perPage));
 
-      previewBadge.textContent = `Page 1 of ${totalPages} • ${seats.length} Stickers`;
+      previewBadge.textContent = t.pageBadge(totalPages, seats.length);
 
       for (let p = 0; p < totalPages; p++) {
         const pageSeats = seats.slice(p * perPage, (p + 1) * perPage);
@@ -459,13 +544,13 @@
             <div class="flex flex-col gap-gutter-xs min-w-0">
               <div class="flex items-center gap-gutter-xs">
                 <span class="font-headline text-label-lg text-academic-blue">QRoom</span>
-                <span class="font-label text-label-sm text-emerald-900 bg-emerald-100 px-gutter-xs rounded-sm">Private</span>
+                <span class="font-label text-label-sm text-emerald-900 bg-emerald-100 px-gutter-xs rounded-sm">${t.privateBadge}</span>
               </div>
               <p class="font-mono text-mono-md text-slate-900 tabular-nums truncate">
                 ${room.roomName} | R${rowStr} | S${seatStr}
               </p>
               <p class="font-body text-body-sm text-slate-600">
-                Scan to log seat • 100% Private
+                ${t.stickerSub}
               </p>
             </div>
           `;

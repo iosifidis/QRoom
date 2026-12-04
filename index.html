@@ -168,10 +168,14 @@
       </div>
 
       <div class="flex items-center gap-gutter-sm min-w-0">
-        <span role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm whitespace-nowrap">
-          <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">verified_user</span>
-          <span>100% On-Device • Private</span>
+        <span role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm whitespace-nowrap truncate">
+          <span class="material-symbols-outlined text-[14px] shrink-0" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">verified_user</span>
+          <span data-i18n="privacyBadge">100% On-Device • Private</span>
         </span>
+
+        <button id="lang-toggle" type="button" aria-label="Switch language" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-mono text-mono-sm transition-colors duration-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high shrink-0">
+          <span id="lang-label">EN</span>
+        </button>
 
         <button id="theme-toggle" type="button" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high shrink-0">
           <span id="theme-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
@@ -186,9 +190,9 @@
       <div id="install-banner" class="hidden mb-gutter-lg rounded-lg bg-light-primary-container dark:bg-dark-primary-container border border-light-primary/20 p-gutter-md flex items-center justify-between gap-gutter-sm">
         <div class="flex items-center gap-gutter-sm min-w-0">
           <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-on-primary-container shrink-0" aria-hidden="true">install_mobile</span>
-          <span class="font-label text-label-sm text-light-on-primary-container dark:text-dark-on-primary-container truncate">Install QRoom for offline use</span>
+          <span data-i18n="installPrompt" class="font-label text-label-sm text-light-on-primary-container dark:text-dark-on-primary-container truncate">Install QRoom for offline use</span>
         </div>
-        <button id="install-btn" type="button" class="px-gutter-md py-gutter-xs rounded-md bg-light-primary text-light-on-primary font-label text-label-sm shrink-0">
+        <button id="install-btn" data-i18n="installBtn" type="button" class="px-gutter-md py-gutter-xs rounded-md bg-light-primary text-light-on-primary font-label text-label-sm shrink-0">
           Install
         </button>
       </div>
@@ -196,10 +200,10 @@
       <!-- TAB PANEL 1: SCAN & CHECK-IN -->
       <div id="panel-scan" role="tabpanel" aria-labelledby="tab-scan" class="flex flex-col gap-gutter-lg">
         <section class="flex flex-col gap-gutter-xs">
-          <h1 class="font-headline text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface text-balance">
+          <h1 data-i18n="scanTitle" class="font-headline text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface text-balance">
             Instant Seat Check-In
           </h1>
-          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+          <p data-i18n="scanSubtitle" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
             Scan the QRoom QR sticker on your classroom seat.
           </p>
         </section>
@@ -253,16 +257,16 @@
           <div class="flex items-center justify-between gap-gutter-sm px-gutter-xs">
             <div class="flex items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
               <span class="material-symbols-outlined text-[16px] text-privacy-emerald" aria-hidden="true">lock</span>
-              <span class="font-body text-body-sm">Stored only in browser storage</span>
+              <span data-i18n="storedBrowser" class="font-body text-body-sm">Stored only in browser storage</span>
             </div>
-            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">30d auto-purge</span>
+            <span data-i18n="autoPurge" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">30d auto-purge</span>
           </div>
         </section>
 
         <!-- Fallback Action: Opens Manual Seat Entry Modal -->
         <button id="open-manual-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high">
           <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" aria-hidden="true">keyboard</span>
-          <span>Can't scan? Enter Seat Manually</span>
+          <span data-i18n="cantScanBtn">Can't scan? Enter Seat Manually</span>
         </button>
 
         <!-- Last Check-In Status Banner: Navigates to My Log -->
@@ -270,7 +274,7 @@
           <div class="flex items-center gap-gutter-md min-w-0">
             <span class="material-symbols-outlined text-[22px] text-light-on-secondary-container dark:text-dark-on-secondary-container shrink-0" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">check_circle</span>
             <div class="min-w-0">
-              <p class="font-label text-label-sm text-light-on-secondary-container dark:text-dark-on-secondary-container">Last Check-In Verified</p>
+              <p data-i18n="lastCheckinTitle" class="font-label text-label-sm text-light-on-secondary-container dark:text-dark-on-secondary-container">Last Check-In Verified</p>
               <p id="last-checkin-text" class="font-mono text-mono-sm text-light-on-secondary-container dark:text-dark-on-secondary-container tabular-nums truncate">No check-ins stored on this device yet</p>
             </div>
           </div>
@@ -281,7 +285,7 @@
         <footer class="pt-gutter-sm text-center flex flex-col gap-gutter-xs">
           <a href="./generator/index.html" class="inline-flex items-center justify-center gap-gutter-xs font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">
             <span class="material-symbols-outlined text-[16px]" aria-hidden="true">qr_code</span>
-            <span>Staff Tool: QR Sticker Generator</span>
+            <span data-i18n="staffToolLink">Staff Tool: QR Sticker Generator</span>
           </a>
         </footer>
       </div>
@@ -290,14 +294,14 @@
       <div id="panel-log" role="tabpanel" aria-labelledby="tab-log" class="hidden flex-col gap-gutter-lg">
         <section class="flex flex-col gap-gutter-xs">
           <div class="flex items-center justify-between gap-gutter-sm">
-            <h1 class="font-headline text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface">
+            <h1 data-i18n="logTitle" class="font-headline text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface">
               My Seating History
             </h1>
             <span role="status" class="inline-flex items-center justify-center min-w-6 h-6 px-gutter-sm rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-mono text-mono-sm tabular-nums">
               <span id="entry-count">0</span>
             </span>
           </div>
-          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <p data-i18n="logSubtitle" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
             Showing last 7 days • Auto-deletes after 30 days
           </p>
         </section>
@@ -309,7 +313,7 @@
         <div class="pt-gutter-sm">
           <button id="clear-all-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-error dark:text-dark-error font-label text-label-lg transition-colors duration-state-change hover:bg-light-error-container hover:text-light-on-error-container">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete_sweep</span>
-            <span>Clear All Local Data</span>
+            <span data-i18n="clearAllBtn">Clear All Local Data</span>
           </button>
         </div>
       </div>
@@ -319,22 +323,22 @@
         <article class="rounded-lg bg-light-warning-container dark:bg-dark-warning-container border border-alert-amber/40 p-gutter-lg flex items-start gap-gutter-md">
           <span class="material-symbols-outlined text-[24px] text-light-on-warning-container dark:text-dark-on-warning-container shrink-0" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">health_and_safety</span>
           <div class="flex flex-col gap-gutter-xs">
-            <h1 class="font-headline text-headline-sm text-light-on-warning-container dark:text-dark-on-warning-container">
+            <h1 data-i18n="reportAlertTitle" class="font-headline text-headline-sm text-light-on-warning-container dark:text-dark-on-warning-container">
               Report Positive Case
             </h1>
-            <p class="font-body text-body-sm text-light-on-warning-container dark:text-dark-on-warning-container text-pretty">
+            <p data-i18n="reportAlertDesc" class="font-body text-body-sm text-light-on-warning-container dark:text-dark-on-warning-container text-pretty">
               Tested positive for COVID-19? Export your anonymized 7-day seating log to notify the university coordinator.
             </p>
           </div>
         </article>
 
         <section class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
-          <label for="onset-date" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
+          <label for="onset-date" data-i18n="onsetDateLabel" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
             Select positive test or symptom onset date
           </label>
           <input id="onset-date" type="date" class="w-full px-gutter-md py-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary tabular-nums">
           <div class="flex items-center justify-between pt-gutter-xs gap-gutter-sm flex-wrap">
-            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span data-i18n="filtering7Days" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
               Filtering preceding 7 days
             </span>
             <span id="report-window-badge" class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-mono text-mono-sm tabular-nums">
@@ -345,12 +349,12 @@
 
         <section class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
           <div class="flex items-center justify-between gap-gutter-sm">
-            <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+            <h2 data-i18n="anonPreviewTitle" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
               Anonymized Log Preview
             </h2>
             <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm">
               <span class="material-symbols-outlined text-[13px]" aria-hidden="true">shield</span>
-              Zero PII
+              <span data-i18n="zeroPiiBadge">Zero PII</span>
             </span>
           </div>
 
@@ -358,7 +362,7 @@
 
           <div class="flex items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
             <span class="material-symbols-outlined text-[16px] text-privacy-emerald shrink-0" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">check_circle</span>
-            <span class="font-body text-body-sm">
+            <span data-i18n="zeroPiiNote" class="font-body text-body-sm">
               No name, email, or student ID is attached to this export.
             </span>
           </div>
@@ -367,12 +371,12 @@
         <section class="flex flex-col gap-gutter-sm">
           <button id="send-email-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-alert-amber text-on-alert-amber font-label text-label-lg transition-colors duration-state-change hover:opacity-95">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mail</span>
-            <span>Send to COVID Coordinator</span>
+            <span data-i18n="sendEmailBtn">Send to COVID Coordinator</span>
           </button>
 
           <button id="copy-log-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>
-            <span id="copy-label">Copy Anonymized Log</span>
+            <span id="copy-label" data-i18n="copyLogBtn">Copy Anonymized Log</span>
           </button>
         </section>
       </div>
@@ -384,15 +388,15 @@
       <div role="tablist" class="grid grid-cols-3 gap-gutter-sm">
         <button role="tab" id="tab-scan" aria-selected="true" aria-controls="panel-scan" tabindex="0" class="nav-tab flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-primary dark:text-dark-primary" data-target="scan">
           <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">qr_code_scanner</span>
-          <span class="font-label text-label-sm">Scan</span>
+          <span data-i18n="navScan" class="font-label text-label-sm">Scan</span>
         </button>
         <button role="tab" id="tab-log" aria-selected="false" aria-controls="panel-log" tabindex="-1" class="nav-tab flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface" data-target="log">
           <span class="material-symbols-outlined text-[22px]" aria-hidden="true">history</span>
-          <span class="font-label text-label-sm">My Log</span>
+          <span data-i18n="navLog" class="font-label text-label-sm">My Log</span>
         </button>
         <button role="tab" id="tab-report" aria-selected="false" aria-controls="panel-report" tabindex="-1" class="nav-tab flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface" data-target="report">
           <span class="material-symbols-outlined text-[22px]" aria-hidden="true">health_and_safety</span>
-          <span class="font-label text-label-sm">COVID Report</span>
+          <span data-i18n="navReport" class="font-label text-label-sm">COVID Report</span>
         </button>
       </div>
     </nav>
@@ -406,10 +410,10 @@
 
       <div class="flex items-start justify-between gap-gutter-md">
         <div>
-          <h1 id="manual-entry-title" class="font-headline text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface">
+          <h1 id="manual-entry-title" data-i18n="manualTitle" class="font-headline text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface">
             Enter Seat Manually
           </h1>
-          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <p data-i18n="manualSubtitle" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
             For damaged, obscured, or missing seat QR stickers.
           </p>
         </div>
@@ -420,7 +424,7 @@
 
       <!-- Step 1: Classroom Dropdown -->
       <div class="flex flex-col gap-gutter-xs">
-        <label for="room-search" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
+        <label for="room-search" data-i18n="stepRoom" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
           1. Classroom / Auditorium
         </label>
         <div class="relative">
@@ -432,7 +436,7 @@
       <!-- Step 2: Visual Row & Seat Picker -->
       <div class="flex flex-col gap-gutter-sm">
         <div class="flex items-center justify-between gap-gutter-sm flex-wrap">
-          <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
+          <span data-i18n="stepRowSeat" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
             2. Row &amp; Seat Picker
           </span>
           <span id="seat-preview" class="font-mono text-mono-sm text-light-primary dark:text-dark-on-primary-container bg-light-primary-container dark:bg-dark-primary-container px-gutter-sm py-gutter-xs rounded-full tabular-nums">
@@ -442,7 +446,7 @@
 
         <!-- Row Selector Pills -->
         <div class="flex flex-col gap-gutter-xs">
-          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Row (adapts to room layout)</span>
+          <span data-i18n="rowAdapts" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Row (adapts to room layout)</span>
           <div id="row-grid" class="grid grid-cols-6 gap-gutter-xs max-h-28 overflow-y-auto pr-1"></div>
         </div>
 
@@ -466,7 +470,7 @@
 
       <!-- Step 3: Auto-filled Date & Time -->
       <div class="flex flex-col gap-gutter-xs">
-        <label for="checkin-time" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
+        <label for="checkin-time" data-i18n="stepDateTime" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
           3. Date &amp; Time
         </label>
         <div class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant">
@@ -474,13 +478,13 @@
             <span class="material-symbols-outlined text-[18px] text-light-primary shrink-0" aria-hidden="true">schedule</span>
             <input id="checkin-time" type="text" readonly class="bg-transparent border-0 p-0 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface focus:ring-0 tabular-nums w-full">
           </div>
-          <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm shrink-0">Auto</span>
+          <span data-i18n="autoBadge" class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm shrink-0">Auto</span>
         </div>
       </div>
 
       <button id="save-seat-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change hover:opacity-95 active:scale-[0.99]">
         <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
-        <span>Save Seat to Device</span>
+        <span data-i18n="saveSeatBtn">Save Seat to Device</span>
       </button>
     </section>
   </dialog>
@@ -488,17 +492,17 @@
   <!-- CLEAR ALL CONFIRMATION DIALOG (Native <dialog>) -->
   <dialog id="clear-confirm-dialog" class="center-dialog" closedby="any" aria-labelledby="clear-confirm-title">
     <form method="dialog" class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl shadow-lg flex flex-col gap-gutter-md">
-      <h1 id="clear-confirm-title" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">
+      <h1 id="clear-confirm-title" data-i18n="clearDialogTitle" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">
         Clear all local seat logs?
       </h1>
-      <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      <p data-i18n="clearDialogDesc" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
         This permanently removes all seating history stored on this device. This action cannot be undone.
       </p>
       <div class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
-        <button value="cancel" autofocus class="px-gutter-lg py-gutter-sm rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">
+        <button value="cancel" data-i18n="cancelBtn" autofocus class="px-gutter-lg py-gutter-sm rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">
           Cancel
         </button>
-        <button value="confirm" class="px-gutter-lg py-gutter-sm rounded-md bg-light-error text-light-on-error font-label text-label-lg">
+        <button value="confirm" data-i18n="confirmClearBtn" class="px-gutter-lg py-gutter-sm rounded-md bg-light-error text-light-on-error font-label text-label-lg">
           Clear Data
         </button>
       </div>

@@ -13,6 +13,162 @@ const OS_NAME = 'records';
 const RETENTION_DAYS = 30;
 const DISPLAY_DAYS = 7;
 
+const I18N = {
+  en: {
+    privacyBadge: '100% On-Device • Private',
+    installPrompt: 'Install QRoom for offline use',
+    installBtn: 'Install',
+    scanTitle: 'Instant Seat Check-In',
+    scanSubtitle: 'Scan the QRoom QR sticker on your classroom seat.',
+    tapStart: 'TAP START TO SCAN',
+    libUnavailable: 'SCANNER LIBRARY UNAVAILABLE',
+    noCamera: 'NO CAMERA DETECTED',
+    camPermNeeded: 'CAMERA PERMISSION NEEDED',
+    localScanner: 'Local Scanner',
+    scanning: 'Scanning…',
+    flash: 'Flash',
+    flashOn: 'Flash On',
+    startCamera: 'Start Camera',
+    stopCamera: 'Stop Camera',
+    storedBrowser: 'Stored only in browser storage',
+    autoPurge: '30d auto-purge',
+    cantScanBtn: "Can't scan? Enter Seat Manually",
+    lastCheckinTitle: 'Last Check-In Verified',
+    noCheckinsYet: 'No check-ins stored on this device yet',
+    staffToolLink: 'Staff Tool: QR Sticker Generator',
+    logTitle: 'My Seating History',
+    logSubtitle: 'Showing last 7 days • Auto-deletes after 30 days',
+    emptyLog: 'No seat check-ins in the last 7 days.',
+    clearAllBtn: 'Clear All Local Data',
+    reportAlertTitle: 'Report Positive Case',
+    reportAlertDesc: 'Tested positive for COVID-19? Export your anonymized 7-day seating log to notify the university coordinator.',
+    onsetDateLabel: 'Select positive test or symptom onset date',
+    filtering7Days: 'Filtering preceding 7 days',
+    anonPreviewTitle: 'Anonymized Log Preview',
+    zeroPiiBadge: 'Zero PII',
+    zeroPiiNote: 'No name, email, or student ID is attached to this export.',
+    sendEmailBtn: 'Send to COVID Coordinator',
+    copyLogBtn: 'Copy Anonymized Log',
+    copiedBtn: 'Copied to Clipboard',
+    copyFailBtn: 'Copy Failed',
+    navScan: 'Scan',
+    navLog: 'My Log',
+    navReport: 'COVID Report',
+    manualTitle: 'Enter Seat Manually',
+    manualSubtitle: 'For damaged, obscured, or missing seat QR stickers.',
+    stepRoom: '1. Classroom / Auditorium',
+    stepRowSeat: '2. Row & Seat Picker',
+    rowAdapts: 'Row (adapts to room layout)',
+    stepDateTime: '3. Date & Time',
+    autoBadge: 'Auto',
+    saveSeatBtn: 'Save Seat to Device',
+    clearDialogTitle: 'Clear all local seat logs?',
+    clearDialogDesc: 'This permanently removes all seating history stored on this device. This action cannot be undone.',
+    cancelBtn: 'Cancel',
+    confirmClearBtn: 'Clear Data',
+    today: 'Today',
+    yesterday: 'Yesterday',
+    methodManual: 'Manual',
+    methodQr: 'QR Scan',
+    rowWord: 'Row',
+    seatWord: 'Seat',
+    loggedPrefix: 'Logged',
+    nowToday: (t) => `Now • Today, ${t}`,
+    seatCapLabel: (r, cap) => `Seat Number (Row ${String(r).padStart(2, '0')} capacity: ${cap})`,
+    seatsCount: (n) => `${n} seat${n === 1 ? '' : 's'}`,
+    savedMsg: (room, r, s) => `Saved: ${room} • Row ${r} • Seat ${s}`,
+    dbError: 'Browser does not support IndexedDB local storage.',
+    dbOpenError: 'Could not open local browser storage.',
+    camError: 'Camera access unavailable. Use manual entry below.',
+    qrInvalid: 'Invalid QR sticker format.',
+    qrMissing: 'QR sticker missing room/row/seat data.',
+    flashNeedCam: 'Start the camera first to use the flashlight.',
+    flashUnsupported: 'Flashlight is not supported on this camera.',
+    defaultRoom: 'Default Room',
+    emailSubject: 'QRoom Anonymized 7-Day Seat Log',
+    emailHeader: (a, b) => `QRoom Anonymized 7-Day Seat Log (${a} to ${b})\nNo personal identifiers attached.`,
+    emailEmpty: 'No seats logged in this period.',
+    emailLine: (ts, room, r, s) => `- ${ts} | Room: ${room}, Row: ${r}, Seat: ${s}`,
+  },
+  el: {
+    privacyBadge: '100% Τοπικά • Ιδιωτικό',
+    installPrompt: 'Εγκατάσταση QRoom για χρήση offline',
+    installBtn: 'Εγκατάσταση',
+    scanTitle: 'Άμεση Καταγραφή Θέσης',
+    scanSubtitle: 'Σαρώστε το αυτοκόλλητο QR του QRoom στη θέση σας.',
+    tapStart: 'ΠΑΤΗΣΤΕ ΕΝΑΡΞΗ ΓΙΑ ΣΑΡΩΣΗ',
+    libUnavailable: 'Η ΒΙΒΛΙΟΘΗΚΗ ΣΑΡΩΣΗΣ ΔΕΝ ΕΙΝΑΙ ΔΙΑΘΕΣΙΜΗ',
+    noCamera: 'ΔΕΝ ΒΡΕΘΗΚΕ ΚΑΜΕΡΑ',
+    camPermNeeded: 'ΑΠΑΙΤΕΙΤΑΙ ΑΔΕΙΑ ΚΑΜΕΡΑΣ',
+    localScanner: 'Τοπικός Σαρωτής',
+    scanning: 'Σάρωση…',
+    flash: 'Φλας',
+    flashOn: 'Φλας Ενεργό',
+    startCamera: 'Έναρξη Κάμερας',
+    stopCamera: 'Διακοπή Κάμερας',
+    storedBrowser: 'Αποθηκεύεται μόνο στον browser',
+    autoPurge: 'Διαγραφή σε 30 ημ.',
+    cantScanBtn: 'Δεν σαρώνεται; Χειροκίνητη Εισαγωγή',
+    lastCheckinTitle: 'Τελευταία Καταγραφή',
+    noCheckinsYet: 'Δεν υπάρχουν καταγραφές στη συσκευή',
+    staffToolLink: 'Εργαλείο Προσωπικού: Γεννήτρια QR',
+    logTitle: 'Το Ιστορικό Θέσεών μου',
+    logSubtitle: 'Τελευταίες 7 ημέρες • Αυτόματη διαγραφή στις 30 ημέρες',
+    emptyLog: 'Καμία καταγραφή θέσης τις τελευταίες 7 ημέρες.',
+    clearAllBtn: 'Διαγραφή Όλων των Τοπικών Δεδομένων',
+    reportAlertTitle: 'Δήλωση Θετικού Κρούσματος',
+    reportAlertDesc: 'Βγήκατε θετικοί στον COVID-19; Εξάγετε το ανώνυμο ιστορικό 7 ημερών για να ενημερώσετε τον συντονιστή.',
+    onsetDateLabel: 'Επιλέξτε ημερομηνία θετικού τεστ ή έναρξης συμπτωμάτων',
+    filtering7Days: 'Φιλτράρισμα προηγούμενων 7 ημερών',
+    anonPreviewTitle: 'Προεπισκόπηση Ανώνυμου Ιστορικού',
+    zeroPiiBadge: 'Χωρίς Προσωπικά Στοιχεία',
+    zeroPiiNote: 'Δεν επισυνάπτεται όνομα, email ή ΑΜ σε αυτή την εξαγωγή.',
+    sendEmailBtn: 'Αποστολή στον Συντονιστή COVID',
+    copyLogBtn: 'Αντιγραφή Ανώνυμου Ιστορικού',
+    copiedBtn: 'Αντιγράφηκε στο Πρόχειρο',
+    copyFailBtn: 'Αποτυχία Αντιγραφής',
+    navScan: 'Σάρωση',
+    navLog: 'Ημερολόγιο',
+    navReport: 'Αναφορά COVID',
+    manualTitle: 'Χειροκίνητη Εισαγωγή Θέσης',
+    manualSubtitle: 'Για κατεστραμμένα, δυσδιάκριτα ή απόντα αυτοκόλλητα QR.',
+    stepRoom: '1. Αίθουσα / Αμφιθέατρο',
+    stepRowSeat: '2. Επιλογή Σειράς & Θέσης',
+    rowAdapts: 'Σειρά (προσαρμόζεται στην αίθουσα)',
+    stepDateTime: '3. Ημερομηνία & Ώρα',
+    autoBadge: 'Αυτόματα',
+    saveSeatBtn: 'Αποθήκευση στη Συσκευή',
+    clearDialogTitle: 'Διαγραφή όλων των τοπικών καταγραφών;',
+    clearDialogDesc: 'Αυτή η ενέργεια διαγράφει μόνιμα όλο το ιστορικό θέσεων από τη συσκευή σας και δεν αναιρείται.',
+    cancelBtn: 'Ακύρωση',
+    confirmClearBtn: 'Διαγραφή',
+    today: 'Σήμερα',
+    yesterday: 'Χθες',
+    methodManual: 'Χειροκίνητα',
+    methodQr: 'Σάρωση QR',
+    rowWord: 'Σειρά',
+    seatWord: 'Θέση',
+    loggedPrefix: 'Καταγράφηκε',
+    nowToday: (t) => `Τώρα • Σήμερα, ${t}`,
+    seatCapLabel: (r, cap) => `Αριθμός Θέσης (Σειρά ${String(r).padStart(2, '0')}, χωρητικότητα: ${cap})`,
+    seatsCount: (n) => `${n} ${n === 1 ? 'θέση' : 'θέσεις'}`,
+    savedMsg: (room, r, s) => `Αποθηκεύτηκε: ${room} • Σειρά ${r} • Θέση ${s}`,
+    dbError: 'Ο browser δεν υποστηρίζει τοπική αποθήκευση IndexedDB.',
+    dbOpenError: 'Αδυναμία ανοίγματος τοπικής αποθήκευσης.',
+    camError: 'Η κάμερα δεν είναι διαθέσιμη. Χρησιμοποιήστε χειροκίνητη εισαγωγή.',
+    qrInvalid: 'Μη έγκυρη μορφή QR.',
+    qrMissing: 'Το QR δεν περιέχει στοιχεία αίθουσας/σειράς/θέσης.',
+    flashNeedCam: 'Ξεκινήστε πρώτα την κάμερα για να χρησιμοποιήσετε το φλας.',
+    flashUnsupported: 'Το φλας δεν υποστηρίζεται σε αυτή την κάμερα.',
+    defaultRoom: 'Προεπιλεγμένη Αίθουσα',
+    emailSubject: 'QRoom Ανώνυμο Ιστορικό Θέσεων 7 Ημερών',
+    emailHeader: (a, b) => `QRoom Ανώνυμο Ιστορικό Θέσεων 7 Ημερών (${a} έως ${b})\nΧωρίς προσωπικά στοιχεία ταυτοποίησης.`,
+    emailEmpty: 'Δεν υπάρχουν καταγραφές θέσεων σε αυτή την περίοδο.',
+    emailLine: (ts, room, r, s) => `- ${ts} | Αίθουσα: ${room}, Σειρά: ${r}, Θέση: ${s}`,
+  },
+};
+
+let currentLang = 'en';
 let db = null;
 let roomsData = [];
 let codeReader = null;
@@ -31,6 +187,7 @@ const els = {};
 
 window.addEventListener('DOMContentLoaded', () => {
   cacheElements();
+  initLanguage();
   initTheme();
   initServiceWorker();
   initInstallPrompt();
@@ -45,6 +202,8 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 
 function cacheElements() {
+  els.langToggle = document.getElementById('lang-toggle');
+  els.langLabel = document.getElementById('lang-label');
   els.themeToggle = document.getElementById('theme-toggle');
   els.themeIcon = document.getElementById('theme-icon');
   els.installBanner = document.getElementById('install-banner');
@@ -103,6 +262,61 @@ function cacheElements() {
   els.seatQuickGrid = document.getElementById('seat-quick-grid');
   els.checkinTime = document.getElementById('checkin-time');
   els.saveSeatBtn = document.getElementById('save-seat-btn');
+}
+
+/* ==================== LANGUAGE (EN / EL) ==================== */
+function t() {
+  return I18N[currentLang] || I18N.en;
+}
+
+function applyLanguage() {
+  const dict = t();
+  document.documentElement.lang = currentLang;
+  if (els.langLabel) {
+    els.langLabel.textContent = currentLang === 'en' ? 'EN' : 'ΕΛ';
+  }
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const key = el.dataset.i18n;
+    if (typeof dict[key] === 'string') {
+      el.textContent = dict[key];
+    }
+  });
+  els.cameraStatusLabel.textContent = dict.tapStart;
+  els.scannerPillText.textContent = isScanning ? dict.scanning : dict.localScanner;
+  els.scanBtnLabel.textContent = isScanning ? dict.stopCamera : dict.startCamera;
+  els.flashLabel.textContent = torchOn ? dict.flashOn : dict.flash;
+  if (db) {
+    refreshAllViews();
+  }
+  if (roomsData.length > 0) {
+    renderManualLayout();
+  }
+}
+
+function initLanguage() {
+  try {
+    const saved = localStorage.getItem('qroom-lang');
+    if (saved === 'el' || saved === 'en') currentLang = saved;
+  } catch (e) {}
+
+  applyLanguage();
+
+  if (els.langToggle) {
+    els.langToggle.addEventListener('click', () => {
+      currentLang = currentLang === 'en' ? 'el' : 'en';
+      try {
+        localStorage.setItem('qroom-lang', currentLang);
+      } catch (e) {}
+      applyLanguage();
+    });
+  }
+
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'qroom-lang' && (e.newValue === 'en' || e.newValue === 'el')) {
+      currentLang = e.newValue;
+      applyLanguage();
+    }
+  });
 }
 
 /* ==================== THEME (Modern Web Guidance) ==================== */
@@ -260,7 +474,7 @@ function initTabs() {
 /* ==================== INDEXEDDB ==================== */
 async function initDBAndLoad() {
   if (!('indexedDB' in window)) {
-    showScanFeedback('Browser does not support IndexedDB local storage.', true);
+    showScanFeedback(t().dbError, true);
     return;
   }
 
@@ -283,7 +497,7 @@ async function initDBAndLoad() {
     await refreshAllViews();
   } catch (err) {
     console.error('Failed to initialize database:', err);
-    showScanFeedback('Could not open local browser storage.', true);
+    showScanFeedback(t().dbOpenError, true);
   }
 }
 
@@ -345,8 +559,9 @@ async function refreshAllViews() {
 }
 
 function renderLastCheckinBanner(records) {
+  const dict = t();
   if (records.length === 0) {
-    els.lastCheckinText.textContent = 'No check-ins stored on this device yet';
+    els.lastCheckinText.textContent = dict.noCheckinsYet;
     return;
   }
   const latest = records[0];
@@ -355,10 +570,11 @@ function renderLastCheckinBanner(records) {
   const timeLabel = formatTime(d);
   const rowStr = String(latest.row).padStart(2, '0');
   const seatStr = String(latest.seat).padStart(2, '0');
-  els.lastCheckinText.textContent = `Logged: ${latest.room} • Row ${rowStr}, Seat ${seatStr} • ${dayLabel}, ${timeLabel}`;
+  els.lastCheckinText.textContent = `${dict.loggedPrefix}: ${latest.room} • ${dict.rowWord} ${rowStr}, ${dict.seatWord} ${seatStr} • ${dayLabel}, ${timeLabel}`;
 }
 
 function renderLogList(records) {
+  const dict = t();
   els.entryCount.textContent = String(records.length);
   els.logList.innerHTML = '';
 
@@ -368,7 +584,7 @@ function renderLogList(records) {
       'rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl text-center flex flex-col items-center gap-gutter-sm';
     empty.innerHTML = `
       <span class="material-symbols-outlined text-[36px] text-light-outline dark:text-dark-outline" aria-hidden="true">event_seat</span>
-      <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">No seat check-ins in the last 7 days.</p>
+      <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">${dict.emptyLog}</p>
     `;
     els.logList.appendChild(empty);
     return;
@@ -395,7 +611,7 @@ function renderLogList(records) {
     for (const item of items) {
       const d = new Date(item.date);
       const isManual = item.method === 'Manual';
-      const methodLabel = isManual ? 'Manual' : 'QR Scan';
+      const methodLabel = isManual ? dict.methodManual : dict.methodQr;
       const methodClass = isManual
         ? 'bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant'
         : 'bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container';
@@ -424,7 +640,7 @@ function renderLogList(records) {
       const seatP = document.createElement('p');
       seatP.className =
         'font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums';
-      seatP.textContent = `Row ${String(item.row).padStart(2, '0')} • Seat ${String(item.seat).padStart(2, '0')}`;
+      seatP.textContent = `${dict.rowWord} ${String(item.row).padStart(2, '0')} • ${dict.seatWord} ${String(item.seat).padStart(2, '0')}`;
 
       const timeP = document.createElement('p');
       timeP.className =
@@ -466,7 +682,7 @@ function initClearAllDialog() {
 /* ==================== QR SCANNER (ZXing) ==================== */
 function initScannerControls() {
   if (typeof ZXing === 'undefined') {
-    els.cameraStatusLabel.textContent = 'SCANNER LIBRARY UNAVAILABLE';
+    els.cameraStatusLabel.textContent = t().libUnavailable;
     return;
   }
 
@@ -475,7 +691,7 @@ function initScannerControls() {
     .listVideoInputDevices()
     .then((devices) => {
       if (!devices || devices.length === 0) {
-        els.cameraStatusLabel.textContent = 'NO CAMERA DETECTED';
+        els.cameraStatusLabel.textContent = t().noCamera;
         return;
       }
 
@@ -498,7 +714,7 @@ function initScannerControls() {
       }
     })
     .catch(() => {
-      els.cameraStatusLabel.textContent = 'CAMERA PERMISSION NEEDED';
+      els.cameraStatusLabel.textContent = t().camPermNeeded;
     });
 
   els.sourceSelect.addEventListener('change', () => {
@@ -528,8 +744,8 @@ function startScanner() {
   els.cameraPlaceholder.classList.add('hidden');
   els.scanLaser.classList.remove('hidden');
   els.scannerDot.className = 'w-2 h-2 rounded-full bg-privacy-emerald';
-  els.scannerPillText.textContent = 'Scanning…';
-  els.scanBtnLabel.textContent = 'Stop Camera';
+  els.scannerPillText.textContent = t().scanning;
+  els.scanBtnLabel.textContent = t().stopCamera;
 
   codeReader
     .decodeFromVideoDevice(selectedDeviceId, 'video', (result, err) => {
@@ -540,10 +756,7 @@ function startScanner() {
     .catch((err) => {
       console.error('Camera start failed:', err);
       stopScanner();
-      showScanFeedback(
-        'Camera access unavailable. Use manual entry below.',
-        true
-      );
+      showScanFeedback(t().camError, true);
     });
 }
 
@@ -558,8 +771,8 @@ function stopScanner() {
   els.cameraPlaceholder.classList.remove('hidden');
   els.scanLaser.classList.add('hidden');
   els.scannerDot.className = 'w-2 h-2 rounded-full bg-dark-outline';
-  els.scannerPillText.textContent = 'Local Scanner';
-  els.scanBtnLabel.textContent = 'Start Camera';
+  els.scannerPillText.textContent = t().localScanner;
+  els.scanBtnLabel.textContent = t().startCamera;
 }
 
 async function handleQrDecoded(rawText) {
@@ -567,13 +780,13 @@ async function handleQrDecoded(rawText) {
   try {
     parsed = JSON.parse(rawText);
   } catch {
-    showScanFeedback('Invalid QR sticker format.', true);
+    showScanFeedback(t().qrInvalid, true);
     stopScanner();
     return;
   }
 
   if (!parsed || !parsed.room || parsed.row == null || parsed.seat == null) {
-    showScanFeedback('QR sticker missing room/row/seat data.', true);
+    showScanFeedback(t().qrMissing, true);
     stopScanner();
     return;
   }
@@ -588,13 +801,13 @@ async function handleQrDecoded(rawText) {
 
   const rowStr = String(parsed.row).padStart(2, '0');
   const seatStr = String(parsed.seat).padStart(2, '0');
-  showScanFeedback(`Saved: ${parsed.room} • Row ${rowStr} • Seat ${seatStr}`, false);
+  showScanFeedback(t().savedMsg(parsed.room, rowStr, seatStr), false);
 }
 
 async function toggleFlashlight() {
   const stream = els.video.srcObject;
   if (!stream) {
-    showScanFeedback('Start the camera first to use the flashlight.', true);
+    showScanFeedback(t().flashNeedCam, true);
     return;
   }
   const track = stream.getVideoTracks()[0];
@@ -606,14 +819,14 @@ async function toggleFlashlight() {
     torchOn = nextState;
     updateFlashUI(torchOn);
   } catch {
-    showScanFeedback('Flashlight is not supported on this camera.', true);
+    showScanFeedback(t().flashUnsupported, true);
   }
 }
 
 function updateFlashUI(active) {
   els.flashToggle.setAttribute('aria-pressed', String(active));
   els.flashIcon.textContent = active ? 'flashlight_on' : 'flashlight_off';
-  els.flashLabel.textContent = active ? 'Flash On' : 'Flash';
+  els.flashLabel.textContent = active ? t().flashOn : t().flash;
 }
 
 function showScanFeedback(msg, isError) {
@@ -643,7 +856,7 @@ async function loadRoomsJson() {
   if (roomsData.length === 0) {
     const opt = document.createElement('option');
     opt.value = 'Room 1';
-    opt.textContent = 'Default Room';
+    opt.textContent = t().defaultRoom;
     els.roomSearch.appendChild(opt);
     selectedRoom = 'Room 1';
   } else {
@@ -707,7 +920,7 @@ function renderManualLayout() {
   if (selectedSeat > capacity) selectedSeat = capacity;
   if (selectedSeat < 1) selectedSeat = 1;
 
-  els.seatCapacityLabel.textContent = `Seat Number (Row ${String(selectedRow).padStart(2, '0')} capacity: ${capacity})`;
+  els.seatCapacityLabel.textContent = t().seatCapLabel(selectedRow, capacity);
   els.seatInput.max = String(capacity);
   els.seatInput.value = String(selectedSeat);
 
@@ -734,15 +947,16 @@ function renderManualLayout() {
 }
 
 function updateSeatPreview() {
+  const dict = t();
   const rowStr = String(selectedRow).padStart(2, '0');
   const seatStr = String(selectedSeat).padStart(2, '0');
-  els.seatPreview.textContent = `${selectedRoom} • Row ${rowStr} • Seat ${seatStr}`;
+  els.seatPreview.textContent = `${selectedRoom} • ${dict.rowWord} ${rowStr} • ${dict.seatWord} ${seatStr}`;
 }
 
 function initManualModal() {
   els.openManualBtn.addEventListener('click', () => {
     const now = new Date();
-    els.checkinTime.value = `Now • Today, ${formatTime(now)}`;
+    els.checkinTime.value = t().nowToday(formatTime(now));
     renderManualLayout();
     els.manualModal.showModal();
   });
@@ -794,7 +1008,7 @@ function initManualModal() {
     els.manualModal.close();
     const rowStr = String(selectedRow).padStart(2, '0');
     const seatStr = String(selectedSeat).padStart(2, '0');
-    showScanFeedback(`Saved: ${selectedRoom} • Row ${rowStr} • Seat ${seatStr}`, false);
+    showScanFeedback(t().savedMsg(selectedRoom, rowStr, seatStr), false);
   });
 }
 
@@ -807,14 +1021,14 @@ function initReportControls() {
   els.copyLogBtn.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(els.anonPayload.textContent);
-      els.copyLabel.textContent = 'Copied to Clipboard';
+      els.copyLabel.textContent = t().copiedBtn;
       setTimeout(() => {
-        els.copyLabel.textContent = 'Copy Anonymized Log';
+        els.copyLabel.textContent = t().copyLogBtn;
       }, 2000);
     } catch {
-      els.copyLabel.textContent = 'Copy Failed';
+      els.copyLabel.textContent = t().copyFailBtn;
       setTimeout(() => {
-        els.copyLabel.textContent = 'Copy Anonymized Log';
+        els.copyLabel.textContent = t().copyLogBtn;
       }, 2000);
     }
   });
@@ -833,8 +1047,9 @@ async function getReportWindowRecords() {
 
 async function renderReportPreview() {
   const { start, end, records } = await getReportWindowRecords();
-  const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: '2-digit' });
-  els.reportWindowBadge.textContent = `${fmt.format(start)} – ${fmt.format(end)} (${records.length} seat${records.length === 1 ? '' : 's'})`;
+  const locale = currentLang === 'el' ? 'el-GR' : 'en-US';
+  const fmt = new Intl.DateTimeFormat(locale, { month: 'short', day: '2-digit' });
+  els.reportWindowBadge.textContent = `${fmt.format(start)} – ${fmt.format(end)} (${t().seatsCount(records.length)})`;
 
   const payload = records.map((r) => ({
     room: r.room,
@@ -847,6 +1062,7 @@ async function renderReportPreview() {
 }
 
 async function sendReportEmail() {
+  const dict = t();
   const { start, end, records } = await getReportWindowRecords();
   let toEmail = 'covid-coordinator@university.edu';
   let ccEmails = [];
@@ -869,20 +1085,18 @@ async function sendReportEmail() {
     ts: toLocalIsoMinute(new Date(r.date)),
   }));
 
-  const lines = records.map(
-    (r) =>
-      `- ${toLocalIsoMinute(new Date(r.date))} | Room: ${r.room}, Row: ${r.row}, Seat: ${r.seat}`
+  const lines = records.map((r) =>
+    dict.emailLine(toLocalIsoMinute(new Date(r.date)), r.room, r.row, r.seat)
   );
 
   const bodyText =
-    `QRoom Anonymized 7-Day Seat Log (${toInputDate(start)} to ${toInputDate(end)})\n` +
-    `No personal identifiers attached.\n\n` +
-    (lines.length > 0 ? lines.join('\n') : 'No seats logged in this period.') +
+    `${dict.emailHeader(toInputDate(start), toInputDate(end))}\n\n` +
+    (lines.length > 0 ? lines.join('\n') : dict.emailEmpty) +
     `\n\nJSON:\n${JSON.stringify(payload)}`;
 
   const params = new URLSearchParams();
   if (ccEmails.length > 0) params.set('cc', ccEmails.join(','));
-  params.set('subject', 'QRoom Anonymized 7-Day Seat Log');
+  params.set('subject', dict.emailSubject);
   params.set('body', bodyText);
 
   window.location.href = `mailto:${encodeURIComponent(toEmail)}?${params.toString()}`;
@@ -907,18 +1121,21 @@ function toLocalIsoMinute(d) {
 }
 
 function formatTime(d) {
-  return new Intl.DateTimeFormat('en-US', {
+  const locale = currentLang === 'el' ? 'el-GR' : 'en-US';
+  return new Intl.DateTimeFormat(locale, {
     hour: '2-digit',
     minute: '2-digit',
   }).format(d);
 }
 
 function formatDayLabel(d) {
+  const dict = t();
   const today = new Date();
   const yesterday = addDays(today, -1);
-  if (toInputDate(d) === toInputDate(today)) return 'Today';
-  if (toInputDate(d) === toInputDate(yesterday)) return 'Yesterday';
-  return new Intl.DateTimeFormat('en-US', {
+  if (toInputDate(d) === toInputDate(today)) return dict.today;
+  if (toInputDate(d) === toInputDate(yesterday)) return dict.yesterday;
+  const locale = currentLang === 'el' ? 'el-GR' : 'en-US';
+  return new Intl.DateTimeFormat(locale, {
     weekday: 'short',
     month: 'short',
     day: 'numeric',
