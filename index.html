@@ -282,12 +282,17 @@
           <span class="material-symbols-outlined text-[18px] text-light-on-secondary-container dark:text-dark-on-secondary-container shrink-0" aria-hidden="true">chevron_right</span>
         </button>
 
-        <!-- Staff QR Generator Link -->
-        <footer class="pt-gutter-sm text-center flex flex-col gap-gutter-xs">
+        <!-- Staff QR Generator & About Links -->
+        <footer class="pt-gutter-sm text-center flex items-center justify-center gap-gutter-md flex-wrap">
           <a href="./generator/index.html" class="inline-flex items-center justify-center gap-gutter-xs font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">
             <span class="material-symbols-outlined text-[16px]" aria-hidden="true">qr_code</span>
             <span data-i18n="staffToolLink">Staff Tool: QR Sticker Generator</span>
           </a>
+          <span class="text-light-outline dark:text-dark-outline" aria-hidden="true">•</span>
+          <button id="open-about-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">info</span>
+            <span data-i18n="aboutLink">About</span>
+          </button>
         </footer>
       </div>
 
@@ -505,6 +510,62 @@
         </button>
         <button value="confirm" data-i18n="confirmClearBtn" class="px-gutter-lg py-gutter-sm rounded-md bg-light-error text-light-on-error font-label text-label-lg">
           Clear Data
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ABOUT DIALOG (Native <dialog>) -->
+  <dialog id="about-dialog" class="center-dialog" closedby="any" aria-labelledby="about-title">
+    <form method="dialog" class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl shadow-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <svg class="w-6 h-6 shrink-0 text-academic-blue" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect x="3" y="3" width="26" height="26" rx="7" stroke="currentColor" stroke-width="2.5"></rect>
+            <rect x="8.5" y="8.5" width="6" height="6" rx="1.5" fill="currentColor"></rect>
+            <rect x="17.5" y="8.5" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="2"></rect>
+            <rect x="8.5" y="17.5" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="2"></rect>
+            <path d="M18 18L26.5 26.5" stroke="currentColor" stroke-width="2.75" stroke-linecap="round"></path>
+          </svg>
+          <h1 id="about-title" data-i18n="aboutTitle" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">
+            About QRoom
+          </h1>
+        </div>
+        <button value="close" aria-label="Close" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <p data-i18n="aboutDesc" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+        Privacy-first classroom seat-logging &amp; contact tracing PWA. Originally based on COCOTR@CE (Andreas Komninos, CEID UPatras).
+      </p>
+
+      <div class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm font-body text-body-sm">
+        <div class="flex items-center justify-between gap-gutter-sm flex-wrap">
+          <span data-i18n="aboutAuthorLabel" class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Created by</span>
+          <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Efstathios Iosifidis</span>
+        </div>
+        <div class="flex items-center justify-between gap-gutter-sm flex-wrap">
+          <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">GitHub</span>
+          <a href="https://github.com/iosifidis" target="_blank" rel="noopener noreferrer" class="font-mono text-mono-sm text-light-primary dark:text-dark-on-primary-container hover:underline">github.com/iosifidis</a>
+        </div>
+        <div class="flex items-center justify-between gap-gutter-sm flex-wrap">
+          <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">LinkedIn</span>
+          <a href="https://www.linkedin.com/in/eiosifidis" target="_blank" rel="noopener noreferrer" class="font-mono text-mono-sm text-light-primary dark:text-dark-on-primary-container hover:underline">in/eiosifidis</a>
+        </div>
+        <div class="flex items-center justify-between gap-gutter-sm flex-wrap">
+          <span data-i18n="aboutRepoLabel" class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Repository</span>
+          <a href="https://github.com/iosifidis/QRoom" target="_blank" rel="noopener noreferrer" class="font-mono text-mono-sm text-light-primary dark:text-dark-on-primary-container hover:underline">iosifidis/QRoom</a>
+        </div>
+        <div class="flex items-center justify-between gap-gutter-sm flex-wrap">
+          <span data-i18n="aboutLicenseLabel" class="text-light-on-surface-variant dark:text-dark-on-surface-variant">License</span>
+          <a href="./LICENSE" target="_blank" rel="noopener noreferrer" class="font-mono text-mono-sm text-light-primary dark:text-dark-on-primary-container hover:underline">Apache 2.0</a>
+        </div>
+      </div>
+
+      <div class="flex justify-end pt-gutter-xs">
+        <button value="close" data-i18n="closeBtn" autofocus class="px-gutter-lg py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-lg">
+          Close
         </button>
       </div>
     </form>

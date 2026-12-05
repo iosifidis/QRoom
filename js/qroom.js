@@ -36,6 +36,13 @@ const I18N = {
     lastCheckinTitle: 'Last Check-In Verified',
     noCheckinsYet: 'No check-ins stored on this device yet',
     staffToolLink: 'Staff Tool: QR Sticker Generator',
+    aboutLink: 'About',
+    aboutTitle: 'About QRoom',
+    aboutDesc: 'Privacy-first classroom seat-logging & contact tracing PWA. Originally based on COCOTR@CE (Andreas Komninos, CEID UPatras).',
+    aboutAuthorLabel: 'Created by',
+    aboutRepoLabel: 'Repository',
+    aboutLicenseLabel: 'License',
+    closeBtn: 'Close',
     logTitle: 'My Seating History',
     logSubtitle: 'Showing last 7 days • Auto-deletes after 30 days',
     emptyLog: 'No seat check-ins in the last 7 days.',
@@ -112,6 +119,13 @@ const I18N = {
     lastCheckinTitle: 'Τελευταία Καταγραφή',
     noCheckinsYet: 'Δεν υπάρχουν καταγραφές στη συσκευή',
     staffToolLink: 'Εργαλείο Προσωπικού: Γεννήτρια QR',
+    aboutLink: 'Σχετικά',
+    aboutTitle: 'Σχετικά με το QRoom',
+    aboutDesc: 'Εφαρμογή PWA καταγραφής θέσεων & ιχνηλάτησης με προτεραιότητα στην ιδιωτικότητα. Βασισμένη στο COCOTR@CE (Ανδρέας Κομνηνός, ΤΜΗΥΠ Παν. Πατρών).',
+    aboutAuthorLabel: 'Δημιουργός',
+    aboutRepoLabel: 'Αποθετήριο',
+    aboutLicenseLabel: 'Άδεια Χρήσης',
+    closeBtn: 'Κλείσιμο',
     logTitle: 'Το Ιστορικό Θέσεών μου',
     logSubtitle: 'Τελευταίες 7 ημέρες • Αυτόματη διαγραφή στις 30 ημέρες',
     emptyLog: 'Καμία καταγραφή θέσης τις τελευταίες 7 ημέρες.',
@@ -197,6 +211,7 @@ window.addEventListener('DOMContentLoaded', () => {
   initReportControls();
   initScannerControls();
   initClearAllDialog();
+  initAboutDialog();
 
   initDBAndLoad();
 });
@@ -239,6 +254,8 @@ function cacheElements() {
   els.logList = document.getElementById('log-list');
   els.clearAllBtn = document.getElementById('clear-all-btn');
   els.clearConfirmDialog = document.getElementById('clear-confirm-dialog');
+  els.openAboutBtn = document.getElementById('open-about-btn');
+  els.aboutDialog = document.getElementById('about-dialog');
 
   // Report
   els.onsetDate = document.getElementById('onset-date');
@@ -677,6 +694,14 @@ function initClearAllDialog() {
       await clearAllSeatRecords();
     }
   });
+}
+
+function initAboutDialog() {
+  if (els.openAboutBtn && els.aboutDialog) {
+    els.openAboutBtn.addEventListener('click', () => {
+      els.aboutDialog.showModal();
+    });
+  }
 }
 
 /* ==================== QR SCANNER (ZXing) ==================== */
